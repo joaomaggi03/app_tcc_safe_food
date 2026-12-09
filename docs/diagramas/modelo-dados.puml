@@ -1,0 +1,148 @@
+@startuml modelo-dados
+' Modelo de dados do SafeFood (SQLite local, schema v13).
+' Fonte: db/schema.ts. Catálogo = reescrito pelo seed a partir de data/.
+hide circle
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+
+package "Catálogo (seed de data/rdc216.ts e data/planos-acao.ts)" {
+  entity perfil {
+    * id : TEXT <<PK>>
+    --
+    nome : TEXT
+    descricao : TEXT
+    periodicidade_auditoria_dias : INTEGER
+    ordem : INTEGER
+  }
+  entity categoria {
+    * id : TEXT <<PK>>
+    --
+    nome : TEXT
+    codigo_rdc : TEXT
+    pop_obrigatorio : INTEGER
+    ordem : INTEGER
+  }
+  entity item {
+    * id : TEXT <<PK>>
+    --
+    categoria_id : TEXT <<FK>>
+    codigo_rdc : TEXT
+    texto : TEXT
+    topicos : TEXT (JSON)
+    frequencia : diario | periodico | semestral
+    critico : INTEGER
+    peso : INTEGER
+    periodicidade_dias : INTEGER
+    momento : TEXT
+    ordem : INTEGER
+  }
+  entity item_aplicabilidade {
+    * item_id : TEXT <<PK, FK>>
+    * perfil_id : TEXT <<PK, FK>>
+  }
+  entity plano_passo {
+    * item_id : TEXT <<PK, FK>>
+    * ordem : INTEGER <<PK>>
+    --
+    texto : TEXT
+    item_relacionado : TEXT <<FK>>
+    origem_tipo : norma | complemento
+    origem_ref : TEXT
+  }
+}
+
+package "Dados do estabelecimento (gravados pelo usuário)" {
+  entity estabelecimento {
+    * id : INTEGER <<PK>>
+    --
+    uuid : TEXT
+    nome : TEXT
+    perfil_id : TEXT <<FK>>
+    cidade : TEXT
+    responsavel : TEXT
+    data_cadastro : TEXT
+    periodicidade_auditoria_dias : INTEGER
+    dias_funcionamento : TEXT
+    hora_abertura : TEXT
+    hora_fechamento : TEXT
+    atualizado_em : TEXT
+  }
+  entity inspecao {
+    * id : INTEGER <<PK>>
+    --
+    uuid : TEXT
+    estabelecimento_id : INTEGER <<FK>>
+    trilha : diario | periodico | semestral
+    modo : TEXT
+    status : em_andamento | concluida
+    data_inicio : TEXT
+    data_conclusao : TEXT
+    dia_local : TEXT
+    total_itens : INTEGER
+    itens_previstos : TEXT (JSON)
+    hora_abertura : TEXT
+    hora_fechamento : TEXT
+    atualizado_em : TEXT
+  }
+  entity resposta {
+    * inspecao_id : INTEGER <<PK, FK>>
+    * item_id : TEXT <<PK, FK>>
+    --
+    resposta : adequado | inadequado |\n nao_se_aplica | nao_observado
+    corrigido_na_hora : INTEGER
+    respondida_em : TEXT
+    atualizado_em : TEXT
+  }
+  entity item_oculto {
+    * estabelecimento_id : INTEGER <<PK, FK>>
+    * item_id : TEXT <<PK, FK>>
+    --
+    ocultado_em : TEXT
+    atualizado_em : TEXT
+  }
+  entity acao {
+    * id : INTEGER <<PK>>
+    --
+    uuid : TEXT
+    estabelecimento_id : INTEGER <<FK>>
+    item_id : TEXT <<FK>>
+    inspecao_id : INTEGER <<FK>>
+    descricao : TEXT
+    prazo : TEXT
+    status : aberta | concluida
+    criada_em : TEXT
+    concluida_em : TEXT
+    atualizado_em : TEXT
+  }
+}
+
+package "Controle" {
+  entity meta {
+    * chave : TEXT <<PK>>
+    --
+    valor : TEXT
+  }
+  entity sync_exclusao {
+    * id : INTEGER <<PK>>
+    --
+    tabela : TEXT
+    uuid : TEXT
+    item_id : TEXT
+    excluido_em : TEXT
+  }
+}
+
+categoria ||--o{ item
+item ||--o{ item_aplicabilidade
+perfil ||--o{ item_aplicabilidade
+item ||--o{ plano_passo
+perfil ||--o{ estabelecimento
+estabelecimento ||--o{ inspecao
+inspecao ||--o{ resposta
+item ||--o{ resposta
+estabelecimento ||--o{ item_oculto
+item ||--o{ item_oculto
+estabelecimento ||--o{ acao
+item ||--o{ acao
+inspecao |o--o{ acao
+@enduml

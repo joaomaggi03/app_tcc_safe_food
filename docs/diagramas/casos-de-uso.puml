@@ -1,0 +1,36 @@
+@startuml casos-de-uso
+' Casos de uso do SafeFood, com os requisitos funcionais da proposta.
+left to right direction
+actor "Responsável pelo\nestabelecimento" as U
+actor "Supabase\n(nuvem, opcional)" as S
+actor "Sistema de\nnotificações" as N
+
+rectangle "SafeFood" {
+  usecase "Cadastrar estabelecimento\n(tipo, dias e horário) — RF02" as UC02
+  usecase "Gerar checklist filtrado\npelo perfil — RF03" as UC03
+  usecase "Executar inspeção\n(diária, periódica, semestral) — RF06" as UC06
+  usecase "Marcar \"Não se aplica\"\n(ocultar item) — RF09" as UC09
+  usecase "Corrigir na hora\n(só na diária)" as UCCH
+  usecase "Consultar score\nde conformidade — RF04" as UC04
+  usecase "Gerenciar plano de\nação corretiva — RF07" as UC07
+  usecase "Exportar relatório\nem PDF — RF08" as UC08
+  usecase "Receber alertas de\nperiodicidade — RF05" as UC05
+  usecase "Criar conta e fazer\nbackup — RF01" as UC01
+  usecase "Restaurar backup\nem aparelho novo" as UCR
+}
+
+U --> UC02
+U --> UC06
+U --> UC04
+U --> UC07
+U --> UC08
+U --> UC01
+U --> UCR
+UC06 .> UC03 : <<include>>
+UC09 .> UC06 : <<extend>>
+UCCH .> UC06 : <<extend>>
+UC07 <. UC06 : <<extend>>\n(item inadequado gera ação)
+UC05 <-- N
+UC01 --> S
+UCR --> S
+@enduml

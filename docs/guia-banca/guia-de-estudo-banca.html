@@ -1,0 +1,444 @@
+<title>Guia da Banca SafeFood</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: coluna de leitura com índice fixo à esquerda no desktop; cartões só para perguntas e código. */
+:root{
+  --bg:#f5f8fa; --surface:#ffffff; --fg:#14232e; --muted:#566673; --line:#d8e1e8;
+  --accent:#006DB2; --accent-soft:#e3f0f8; --ok:#1f7a4d; --ok-soft:#e2f3ea; --warn:#9a5b00; --warn-soft:#fbf0dc; --crit:#a3245c; --crit-soft:#f8e3ec;
+  --code-bg:#0f1d27; --code-fg:#dbe7ef;
+  --f-display:"Fraunces",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d171e; --surface:#14222c; --fg:#e4edf3; --muted:#9db0bd; --line:#26394a;
+  --accent:#5fb4ec; --accent-soft:#16344a; --ok:#6fd3a0; --ok-soft:#173528; --warn:#f0b65a; --warn-soft:#3a2c14; --crit:#f08ab6; --crit-soft:#3d1a2a;
+  --code-bg:#08121a; --code-fg:#dbe7ef; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d171e; --surface:#14222c; --fg:#e4edf3; --muted:#9db0bd; --line:#26394a;
+  --accent:#5fb4ec; --accent-soft:#16344a; --ok:#6fd3a0; --ok-soft:#173528; --warn:#f0b65a; --warn-soft:#3a2c14; --crit:#f08ab6; --crit-soft:#3d1a2a;
+  --code-bg:#08121a; --code-fg:#dbe7ef; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:32px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:14px}
+nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+nav a{display:block;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--accent-soft);color:var(--fg);outline:none}
+nav .prog{margin-top:18px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+nav .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+nav .bar i{display:block;height:100%;background:var(--ok);width:0}
+main{min-width:0;max-width:760px}
+header{padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.eyebrow{font:500 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(32px,5vw,46px)/1.1 var(--f-display);margin:10px 0 12px;text-wrap:balance}
+h2{font:600 26px/1.2 var(--f-display);margin:56px 0 8px;text-wrap:balance;scroll-margin-top:24px}
+h3{font-size:17px;margin:28px 0 6px}
+p{margin:0 0 14px}
+.lead{font-size:18px;color:var(--muted)}
+.sec-intro{color:var(--muted);margin-bottom:18px}
+code{font:14px var(--f-mono);background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--code-bg);color:var(--code-fg);font:13px/1.55 var(--f-mono);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0 14px}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+pre .c{color:#7f9aad}
+.file{font:500 13px var(--f-mono);color:var(--accent)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto;margin:10px 0 16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+td.n{font:600 18px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent)}
+.days{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day b{font:600 13px var(--f-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+.day ul{margin:0;padding-left:18px}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.qa summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"+";font:600 18px/1.2 var(--f-mono);color:var(--accent);flex:none;width:14px}
+.qa[open] summary::before{content:"−"}
+.qa summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px}
+.qa .q{flex:1;min-width:0}
+.qa .ans{padding:0 16px 14px 42px}
+.qa .ans p:last-child{margin-bottom:0}
+.tag{flex:none;font:500 11px/1 var(--f-mono);padding:5px 7px;border-radius:5px;text-transform:uppercase;letter-spacing:.05em}
+.t-alta{background:var(--crit-soft);color:var(--crit)}
+.t-media{background:var(--warn-soft);color:var(--warn)}
+.t-base{background:var(--accent-soft);color:var(--accent)}
+.sei{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:8px}
+.sei input{width:18px;height:18px;accent-color:var(--ok)}
+.qa.feito{border-color:var(--ok)}
+.note{border-left:3px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.crit{border-color:var(--crit);background:var(--crit-soft)}
+.arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 18px}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:12px 14px}
+.box b{display:block;font-family:var(--f-mono);font-size:14px;color:var(--accent);margin-bottom:4px}
+.box span{font-size:14px;color:var(--muted)}
+.check{list-style:none;padding:0;margin:0}
+.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--ok);flex:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+button{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;margin-bottom:24px}nav ol{flex-direction:row;flex-wrap:wrap}nav a{padding:4px 8px;border:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<nav aria-label="Seções">
+  <ol>
+    <li><a href="#plano">Plano de estudo</a></li>
+    <li><a href="#roteiro">Roteiro da fala</a></li>
+    <li><a href="#norma">A norma e o mercado</a></li>
+    <li><a href="#arquitetura">Arquitetura</a></li>
+    <li><a href="#codigo">Código para explicar</a></li>
+    <li><a href="#perguntas">Perguntas prováveis</a></li>
+    <li><a href="#limites">Limitações</a></li>
+    <li><a href="#numeros">Números de cor</a></li>
+    <li><a href="#vespera">Véspera e dia</a></li>
+  </ol>
+  <div class="prog" aria-live="polite">
+    <div><span id="progTxt">0 de 0</span> perguntas dominadas</div>
+    <div class="bar"><i id="progBar"></i></div>
+  </div>
+</nav>
+
+<main>
+<header>
+  <div class="eyebrow">TCC · Engenharia da Computação · UTFPR</div>
+  <h1>Guia de estudo para a banca do SafeFood</h1>
+  <p class="lead">O que saber, onde está no código e como responder. A banca vai perguntar menos "o que o app faz" e mais "por que você fez assim". Este guia é organizado por essa lógica.</p>
+  <p>Use assim. Leia uma seção, feche a tela e explique em voz alta. Nas perguntas, tente responder antes de abrir a resposta, e marque "já sei responder" só quando conseguir falar sem olhar. As marcas ficam salvas neste navegador.</p>
+</header>
+
+<!-- ================================================================== -->
+<h2 id="plano">Plano de estudo em cinco dias</h2>
+<p class="sec-intro">Ajuste aos dias que faltam. Se tiver menos tempo, junte os dias 2 e 3 e não pule o simulado.</p>
+<div class="days">
+  <div class="day"><b>Dia 1</b><ul>
+    <li>Reler o texto final inteiro, com caneta, marcando toda frase que você não saberia defender.</li>
+    <li>Estudar <a href="#norma">a norma e o mercado</a> e decorar os <a href="#numeros">números</a>.</li>
+  </ul></div>
+  <div class="day"><b>Dia 2</b><ul>
+    <li><a href="#arquitetura">Arquitetura</a>. Desenhar no papel, sem olhar, as camadas e o caminho de uma resposta até o banco.</li>
+    <li>Código, parte 1. Score, filtro por perfil e "Não se Aplica". Abrir cada arquivo citado.</li>
+  </ul></div>
+  <div class="day"><b>Dia 3</b><ul>
+    <li>Código, parte 2. Vencimento, alertas, plano de ação, migrações, backup e testes.</li>
+    <li>Rodar <code>npm test</code> uma vez e ver os 281 testes passarem. Abrir um teste e entender o que ele confere.</li>
+  </ul></div>
+  <div class="day"><b>Dia 4</b><ul>
+    <li><a href="#perguntas">Perguntas prováveis</a>, todas, em voz alta. Cronometrar respostas de 30 a 60 segundos.</li>
+    <li>Ensaiar a apresentação com o app aberto no celular, na ordem do <a href="#roteiro">roteiro</a>.</li>
+  </ul></div>
+  <div class="day"><b>Dia 5</b><ul>
+    <li>Simulado de banca completo (peça ao Claude ou a um colega para fazer o papel de avaliador).</li>
+    <li>Revisar só as perguntas não marcadas. Fazer o <a href="#vespera">checklist da véspera</a>.</li>
+  </ul></div>
+</div>
+
+<!-- ================================================================== -->
+<h2 id="roteiro">Roteiro da fala</h2>
+<p class="sec-intro">Uma ordem que conta uma história e já prepara as perguntas. Os tempos são para uma fala de cerca de 20 minutos.</p>
+<div class="tbl"><table>
+<thead><tr><th>Parte</th><th>O que dizer</th><th>Tempo</th></tr></thead>
+<tbody>
+<tr><td>Problema</td><td>Pequenos estabelecimentos têm que cumprir a RDC 216, fazem o controle no papel, e os estudos mostram adequação baixa (Oliveira 2020, Aguiar e Costa 2018).</td><td>2 min</td></tr>
+<tr><td>Mercado</td><td>TraqFood, Checklist Fácil e FoodDocs. Sensores, questionário que a empresa monta, ou norma internacional. Nenhum traz a RDC 216 pronta e adaptada ao tipo do negócio.</td><td>2 min</td></tr>
+<tr><td>Objetivos</td><td>Geral e os três específicos, como estão no texto.</td><td>1 min</td></tr>
+<tr><td>Método</td><td>Scrum adaptado, fases, React Native com Expo, SQLite offline, Supabase opcional. Uso de IA como apoio, com as decisões sendo suas.</td><td>3 min</td></tr>
+<tr><td>Base da norma</td><td>89 itens, 12 seções, 3 trilhas, 6 perfis, 447 regras. Mostrar o quadro de itens por perfil.</td><td>2 min</td></tr>
+<tr><td>Demonstração</td><td>Hoje → rotina diária → resultado com score → plano de ação → PDF. Depois a auditoria periódica e o prazo das trilhas.</td><td>6 min</td></tr>
+<tr><td>Testes</td><td>281 testes automatizados, testes no aparelho, roteiro do backup.</td><td>1 min</td></tr>
+<tr><td>Conclusão</td><td>Os nove RFs atendidos, as limitações ditas por você e os trabalhos futuros, começando pelo teste com usuários reais.</td><td>3 min</td></tr>
+</tbody></table></div>
+<div class="note">Diga as limitações antes que a banca pergunte. Quem aponta a própria limitação mostra domínio. Quem é surpreendido por ela parece não ter pensado nela.</div>
+
+<!-- ================================================================== -->
+<h2 id="norma">A norma e o mercado</h2>
+
+<h3>RDC nº 216/2004 da ANVISA</h3>
+<p>Regulamento técnico de boas práticas para <strong>serviços de alimentação</strong>: restaurantes, lanchonetes, padarias, cozinhas, ambulantes. Organizado em 12 seções, de 4.1 (edificação, instalações, equipamentos e utensílios) a 4.12 (responsabilidade).</p>
+<ul>
+  <li><strong>Manual de Boas Práticas.</strong> Documento que descreve as operações do estabelecimento e como ele cumpre a norma.</li>
+  <li><strong>POP (Procedimento Operacional Padronizado).</strong> Instrução escrita para uma operação de rotina. A RDC 216 exige quatro POPs (item 4.11.4): higienização de instalações, equipamentos e móveis; controle de vetores e pragas; higienização do reservatório de água; higiene e saúde dos manipuladores.</li>
+  <li><strong>A única periodicidade fixa da norma</strong> que o app usa é a do reservatório de água, a cada seis meses (180 dias). As outras frequências são decisão do app, e o texto diz isso.</li>
+  <li><strong>A norma não pontua.</strong> Ela diz o que tem que ser cumprido, mas não dá nota nem classificação. Toda nota do app é critério do app.</li>
+</ul>
+
+<h3>RDC nº 275/2002</h3>
+<p>É da <strong>indústria</strong> (estabelecimentos produtores e industrializadores). Tem uma lista de verificação com três grupos de atendimento: 76 a 100%, 51 a 75% e 0 a 50%. O app usa esses grupos só na auditoria periódica, como critério <strong>adaptado</strong>, e a tela avisa isso. Há precedente na literatura: Ferreira et al. (2011) aplicaram as faixas a unidades de alimentação e nutrição.</p>
+
+<h3>Os três concorrentes</h3>
+<div class="tbl"><table>
+<thead><tr><th>Ferramenta</th><th>O que faz</th><th>Por que não serve ao pequeno</th></tr></thead>
+<tbody>
+<tr><td>TraqFood</td><td>Monitoramento com sensores Bluetooth de temperatura (Mérieux NutriSciences).</td><td>Depende de hardware, que tem custo de compra e instalação.</td></tr>
+<tr><td>Checklist Fácil</td><td>Plataforma de checklists e auditorias (Softplan). Usa IA para reconhecer imagens.</td><td>O cliente monta o próprio questionário. Não traz a RDC 216 pronta.</td></tr>
+<tr><td>FoodDocs</td><td>Gera planos APPCC com IA, integra sensores IoT.</td><td>Segue normas internacionais (FDA, ISO 22000), sem validação para a legislação brasileira.</td></tr>
+</tbody></table></div>
+<div class="note">Cuidado com o tom. O orientador pediu humildade aqui. Você <strong>não</strong> provou que eles não atendem o pequeno empreendedor. Diga "na análise deste trabalho" e "não foi feito estudo de campo".</div>
+
+<!-- ================================================================== -->
+<h2 id="arquitetura">Arquitetura</h2>
+<p class="sec-intro">Saiba desenhar isto no quadro. O ponto central é que a regra de negócio fica fora das telas.</p>
+<div class="arch">
+  <div class="box"><b>app/ e components/</b><span>Telas (expo-router: cada arquivo é uma rota). Só exibem e chamam funções.</span></div>
+  <div class="box"><b>store/</b><span>Zustand. Estado global: o estabelecimento atual e a conta.</span></div>
+  <div class="box"><b>db/ (puros)</b><span>vencimento, acao, faixa, janela, pendencia, sequencia, reincidencia. Recebem dados e devolvem resultado, sem banco e sem relógio.</span></div>
+  <div class="box"><b>db/ (banco)</b><span>schema (tabelas e migrações), seed (carrega a norma), consultas (SQL).</span></div>
+  <div class="box"><b>data/</b><span>A norma como dado: rdc216.ts (89 itens), rotina-diaria.ts, planos-acao.ts.</span></div>
+  <div class="box"><b>SQLite no aparelho</b><span>Todo o núcleo. Funciona sem internet.</span></div>
+  <div class="box"><b>Supabase (opcional)</b><span>Auth + Postgres com RLS. Só backup de mão única.</span></div>
+</div>
+
+<h3>Por que cada tecnologia</h3>
+<ul>
+  <li><strong>React Native com Expo.</strong> Um código só para Android e iOS. O Expo cuida do build (EAS) e dá bibliotecas prontas (SQLite, notificações, impressão em PDF).</li>
+  <li><strong>SQLite local.</strong> O feirante e o ambulante podem estar sem sinal. Offline-first foi a primeira regra do projeto.</li>
+  <li><strong>Supabase.</strong> Estava na proposta. Ficou só com autenticação e banco para backup. Nada do núcleo depende dele, e sem as chaves o app roda igual.</li>
+  <li><strong>Zustand.</strong> Estado global simples, sem a cerimônia do Redux.</li>
+  <li><strong>expo-notifications.</strong> Alertas locais, que funcionam sem servidor.</li>
+</ul>
+
+<h3>Catálogo e dados do usuário</h3>
+<p>O banco tem dois tipos de tabela. O <strong>catálogo</strong> (<code>perfil</code>, <code>categoria</code>, <code>item</code>, <code>item_aplicabilidade</code>, <code>plano_passo</code>) é a norma virada dado e é reescrito pelo seed quando a norma muda. As tabelas do <strong>usuário</strong> (<code>estabelecimento</code>, <code>inspecao</code>, <code>resposta</code>, <code>item_oculto</code>, <code>acao</code>) o seed nunca toca.</p>
+
+<h3>Três decisões do modelo de dados (estão no texto)</h3>
+<ol>
+  <li><strong>A norma é dado, e não código.</strong> Mudar um item não exige mudar a lógica.</li>
+  <li><strong>O que pode ser calculado não é gravado.</strong> Score, vencimento, pendências e situação das ações são recalculados a cada leitura. Não existe um número gravado que possa discordar das respostas.</li>
+  <li><strong>Os fatos de cada inspeção ficam congelados nela.</strong> O dia local, a lista de itens previstos e o horário daquele dia. Ocultar um item hoje não muda a inspeção de ontem.</li>
+</ol>
+
+<!-- ================================================================== -->
+<h2 id="codigo">Código que você precisa saber explicar</h2>
+<p class="sec-intro">Para cada um, abra o arquivo e leia o comentário do topo. Os comentários foram escritos para explicar o porquê.</p>
+
+<h3>1. O score</h3>
+<p class="file">db/consultas.ts · PESO_CRITICO, SELECT_PESOS, montarScore</p>
+<pre><code>export const PESO_CRITICO = 3;
+const PESO_EFETIVO = `CASE WHEN it.critico = 1 THEN ${PESO_CRITICO} ELSE it.peso END`;
+
+<span class="c">// SQL: soma o peso só de quem foi avaliado (adequado ou inadequado)</span>
+SUM(CASE WHEN r.resposta IN ('adequado','inadequado') THEN ${PESO_EFETIVO} ELSE 0 END) AS peso_avaliado,
+SUM(CASE WHEN r.resposta = 'adequado' THEN ${PESO_EFETIVO} ELSE 0 END)                AS peso_adequado,
+
+<span class="c">// montarScore: denominador zero vira null, e não 0%</span>
+valor: bruto.peso_avaliado > 0
+  ? Math.round((100 * bruto.peso_adequado) / bruto.peso_avaliado)
+  : null,</code></pre>
+<p>Como explicar. Score = 100 × peso dos adequados ÷ peso dos avaliados. Item crítico pesa 3 e comum pesa 1. "Não se aplica" e "não observado" ficam fora do numerador <strong>e</strong> do denominador. Se nada foi avaliado, o resultado é <code>null</code> e a tela mostra "—", porque "nada avaliado" é diferente de "tudo errado".</p>
+<p>Detalhe que impressiona. A conta parte da tabela <code>resposta</code>, e não do checklist atual. Se partisse do checklist, ocultar um item hoje mudaria a nota de uma inspeção antiga.</p>
+<p>Exemplo do texto. 6 críticos e 13 comuns adequados, 5 críticos e 3 comuns inadequados. (6×3 + 13) ÷ (11×3 + 16) = 31 ÷ 49 ≈ 63%. Sem peso, 19 ÷ 27 ≈ 70%.</p>
+
+<h3>2. O filtro por perfil (RF03) e o "Não se Aplica" (RF09)</h3>
+<p class="file">db/consultas.ts · consulta do checklist</p>
+<pre><code>SELECT i.id, i.codigo_rdc, i.texto, ...
+  FROM item i
+  JOIN item_aplicabilidade a ON a.item_id = i.id      <span class="c">-- RF03: só itens do perfil</span>
+  JOIN categoria c           ON c.id      = i.categoria_id
+ WHERE a.perfil_id = ?
+   AND i.id NOT IN (SELECT item_id FROM item_oculto   <span class="c">-- RF09: tira os ocultados</span>
+                     WHERE estabelecimento_id = ?)</code></pre>
+<p>Como explicar. A tabela <code>item_aplicabilidade</code> tem 447 pares (perfil, item). O JOIN deixa passar só os itens daquele tipo de negócio. O feirante não recebe "piso, paredes e teto" porque não tem edificação. O "Não se Aplica" grava o item em <code>item_oculto</code> e ele some das próximas inspeções, com volta pela aba Estabelecimento.</p>
+
+<h3>3. O vencimento das trilhas (RF05)</h3>
+<p class="file">db/vencimento.ts · calcularVencimento (módulo puro)</p>
+<pre><code>const base = entrada.ultimaConclusao ?? entrada.dataCadastro;
+const proximoVencimento = proximoDiaAberto(
+  somarDias(base, entrada.intervaloDias), entrada.diasFuncionamento);
+const diasParaVencer = diferencaEmDias(entrada.hoje, proximoVencimento);
+
+if (diasParaVencer &lt; 0)                       situacao = 'vencida';
+else if (entrada.ultimaConclusao === null)    situacao = 'nunca_feita';
+else if (diasParaVencer &lt;= antecedenciaDias) situacao = 'vence_em_breve';
+else                                          situacao = 'em_dia';</code></pre>
+<p>Como explicar. Vencimento = última conclusão + intervalo (diária 1 dia, periódica definida no cadastro, semestral 180). Se cair num dia em que o estabelecimento não abre, vai para o próximo dia aberto. Nunca é gravado.</p>
+<p>Por que "puro". A função recebe até o "hoje" como parâmetro. Sem banco e sem relógio, ela roda no computador e pode ser testada com datas escritas à mão.</p>
+
+<h3>4. Os alertas</h3>
+<p class="file">db/notificacoes.ts · reagendarAlertas</p>
+<p>Como explicar. Toda vez que algo muda (abrir o app, voltar a ele, concluir inspeção, salvar cadastro ou ação), o app <strong>cancela todos os alertas e agenda de novo do zero</strong>. Assim não existe uma segunda verdade sobre o que está agendado. As chamadas passam por uma fila para não se atropelarem.</p>
+<p>Armadilha técnica que você resolveu. O <code>expo-notifications</code> dá erro no próprio import no Expo Go do Android. Por isso ele é carregado com <code>require</code> dentro de um <code>try</code>, e sem ele o app roda sem alertas.</p>
+
+<h3>5. O plano de ação (RF07)</h3>
+<p class="file">db/schema.ts e db/consultas.ts · gerarAcoesDaInspecao</p>
+<pre><code>CREATE UNIQUE INDEX ... ON acao (estabelecimento_id, item_id) WHERE status = 'aberta';
+
+INSERT OR IGNORE INTO acao (...)   <span class="c">-- a segunda ação aberta para o mesmo item é ignorada</span></code></pre>
+<p>Como explicar. Ao concluir a inspeção, cada item inadequado ganha uma ação com prazo sugerido (crítico no mesmo dia, comum em 7 dias). O índice único parcial garante <strong>uma ação aberta por item</strong>. O mesmo problema visto em cinco diárias é uma coisa só para consertar. O <code>INSERT OR IGNORE</code> não sobrescreve o que o usuário editou.</p>
+<p>"Corrigi na hora". Na diária, quem resolve na hora (touca esquecida) marca isso e não gera ação. Mas o item continua inadequado no score, porque estava inadequado naquele momento.</p>
+<p>Plano pronto. Só um item tem plano completo, o 4.3.1 (pragas), com 8 passos e o artigo de cada um. O feirante recebe só 3 passos, porque o SQL cruza cada passo com a aplicabilidade do item relacionado.</p>
+
+<h3>6. As migrações do banco</h3>
+<p class="file">db/schema.ts · migrar</p>
+<pre><code>const versaoAtual = db.getFirstSync('PRAGMA user_version').user_version;
+if (versaoAtual &gt;= VERSAO_SCHEMA) return;     <span class="c">// VERSAO_SCHEMA = 13</span>
+if (versaoAtual &lt; 1) db.execSync(SCHEMA_V1);
+if (versaoAtual &lt; 2) db.execSync(SCHEMA_V2);
+...</code></pre>
+<p>Como explicar. O SQLite guarda um número (<code>user_version</code>). Cada versão nova do app traz um bloco que só roda se o aparelho estiver atrás. Assim quem atualiza o app não perde os dados. Um bloco antigo nunca é editado, só se acrescenta um novo.</p>
+<p>História boa para contar. Na versão 6, a versão foi gravada antes de a coluna existir, e o aparelho ficou preso. A saída foi a versão 7, um bloco de reparo que confere se a coluna existe. Mostra que você entende que o estado do aparelho é passado e só se avança por cima dele.</p>
+
+<h3>7. O backup (RF01)</h3>
+<p class="file">db/backup.ts (testável) e db/sincronizacao.ts (transporte)</p>
+<p>Como explicar. Login opcional, backup de mão única (aparelho → nuvem). Gatilhos no SQLite carimbam <code>atualizado_em</code> em toda linha alterada e anotam as exclusões. O backup envia só o que mudou desde o último envio. Cada registro tem um <code>uuid</code>, porque o id numérico do aparelho não serve como chave na nuvem. A RLS do Supabase garante que cada conta só lê e grava as próprias linhas. A restauração só acontece num aparelho vazio.</p>
+
+<h3>8. Os testes</h3>
+<p class="file">tests/ · npm test</p>
+<p>Como explicar. 281 testes em 21 arquivos, rodando com o executor nativo do Node (<code>node --test</code>). Antes, o TypeScript dos módulos puros é compilado para JavaScript (<code>pretest</code>). As consultas SQL são testadas contra um SQLite de verdade (<code>node:sqlite</code>), e não contra simulações. Alguns testes vigiam a própria base da norma, por exemplo que a rotina guiada cobre exatamente os 32 itens diários e que todo artigo citado no plano pronto existe.</p>
+
+<!-- ================================================================== -->
+<h2 id="perguntas">Perguntas prováveis</h2>
+<p class="sec-intro">Responda em voz alta antes de abrir. A etiqueta indica a chance de cair.</p>
+<div class="tools"><button type="button" id="abrirTodas">Abrir todas</button><button type="button" id="fecharTodas">Fechar todas</button><button type="button" id="zerar">Desmarcar todas</button></div>
+<div id="qas"></div>
+
+<!-- ================================================================== -->
+<h2 id="limites">Limitações, ditas por você</h2>
+<ul>
+  <li>Validação técnica, sem estudo com estabelecimentos reais.</li>
+  <li>A redução de custo frente ao mercado não foi comprovada.</li>
+  <li>Testado só em Android.</li>
+  <li>A trava de horário é de boa-fé. Depende do relógio do aparelho e do horário cadastrado, que o usuário pode mudar.</li>
+  <li>Os alertas de etapa dependem de o app ser aberto ao menos uma vez por semana, e no Android 12 ou superior podem atrasar alguns minutos.</li>
+  <li>A faixa da RDC 275 é critério adaptado da indústria.</li>
+  <li>O peso 3 do item crítico e as frequências das trilhas (fora a água) são decisões do app.</li>
+  <li>Backup de mão única. Não há sincronização entre dois aparelhos.</li>
+  <li>Plano de ação pronto para um item só, dos 89.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="numeros">Números de cor</h2>
+<div class="tbl"><table>
+<tbody>
+<tr><td class="n">89</td><td>itens de verificação: 32 diários, 55 periódicos e 2 semestrais</td></tr>
+<tr><td class="n">16</td><td>itens críticos, peso 3 no score</td></tr>
+<tr><td class="n">12</td><td>seções da RDC 216 (4.1 a 4.12)</td></tr>
+<tr><td class="n">6</td><td>perfis: restaurante, lanchonete, padaria/confeitaria, food truck, feirante, ambulante</td></tr>
+<tr><td class="n">57–86</td><td>itens por perfil (fixos 86, food truck 75, feirante e ambulante 57)</td></tr>
+<tr><td class="n">447</td><td>regras de aplicabilidade (perfil × item)</td></tr>
+<tr><td class="n">29 / 31</td><td>itens diários nos perfis fixos / móveis</td></tr>
+<tr><td class="n">11 / 12</td><td>verificações da rotina guiada nos fixos / móveis</td></tr>
+<tr><td class="n">180</td><td>dias da trilha semestral (água), a única frequência da norma</td></tr>
+<tr><td class="n">281</td><td>testes automatizados em 21 arquivos</td></tr>
+<tr><td class="n">9</td><td>requisitos funcionais, todos atendidos</td></tr>
+<tr><td class="n">13</td><td>versões do esquema do banco</td></tr>
+<tr><td class="n">63% / 70%</td><td>score ponderado / contagem simples no exemplo do texto</td></tr>
+<tr><td class="n">30 min</td><td>tolerâncias das janelas da diária (decisão do app)</td></tr>
+<tr><td class="n">7</td><td>diárias anteriores olhadas pela reincidência</td></tr>
+</tbody></table></div>
+
+<!-- ================================================================== -->
+<h2 id="vespera">Véspera e dia da banca</h2>
+<ul class="check" id="checkDia">
+  <li><input type="checkbox" id="d1"><label for="d1">Testar o APK final no celular inteiro: diária, auditoria, plano, PDF, alertas. O texto afirma que isso foi feito.</label></li>
+  <li><input type="checkbox" id="d2"><label for="d2">Decidir sobre o backup. Ou reativar o Supabase e rodar o <code>supabase/schema.sql</code> de novo, ou apresentar sem conta.</label></li>
+  <li><input type="checkbox" id="d3"><label for="d3">Dados de demonstração. Ou "Apagar dados de teste", ou avisar a banca que o histórico foi gerado.</label></li>
+  <li><input type="checkbox" id="d4"><label for="d4">Celular carregado, modo não perturbe, brilho alto, cabo ou espelhamento testado no projetor.</label></li>
+  <li><input type="checkbox" id="d5"><label for="d5">Um PDF de relatório já gerado e salvo, para o caso de algo falhar ao vivo.</label></li>
+  <li><input type="checkbox" id="d6"><label for="d6">Vídeo curto da demonstração gravado, como plano B.</label></li>
+  <li><input type="checkbox" id="d7"><label for="d7">Notebook com o projeto aberto no VS Code, nos arquivos <code>db/consultas.ts</code>, <code>db/vencimento.ts</code> e <code>db/schema.ts</code>.</label></li>
+  <li><input type="checkbox" id="d8"><label for="d8">Texto final impresso ou no tablet, com os números marcados.</label></li>
+</ul>
+</main>
+</div>
+
+<script>
+const PERGUNTAS = [
+ {n:'alta', q:'Você usou IA para escrever o código. O que é seu neste trabalho?',
+  a:['As decisões são minhas. Quais itens entram em cada perfil, o peso do crítico, as três trilhas, o login opcional, o score derivado em vez de gravado, as regras do plano de ação. A IA (Claude Code) foi usada como apoio para escrever e revisar código, testes e texto, e está declarada no texto.',
+     'Eu validei tudo no aparelho e consigo explicar cada parte. Se quiserem, mostro qualquer função. (Esteja pronto para abrir db/consultas.ts e explicar o score.)']},
+ {n:'alta', q:'Como o score é calculado? Por que o crítico vale 3?',
+  a:['100 × soma dos pesos dos adequados ÷ soma dos pesos dos avaliados. Avaliado é adequado ou inadequado. "Não se aplica" e "não observado" saem da conta dos dois lados.',
+     'O peso 3 é decisão do app, para que um item crítico reprovado derrube a nota de forma visível. O precedente é o roteiro de inspeção da vigilância sanitária do município do Rio, que gradua os requisitos em imprescindível, necessário e recomendável. Lá são três níveis e no app são dois. Migrar para três está como trabalho futuro.']},
+ {n:'alta', q:'Por que "não observado" não conta como inadequado?',
+  a:['Porque são situações diferentes. Inadequado é "olhei e está errado". Não observado é "não consegui verificar". Contar como reprovado puniria quem é honesto, e contar como aprovado premiaria quem não olha. A cobertura, mostrada ao lado do score, revela quantos itens ficaram de fora.']},
+ {n:'alta', q:'A proposta dizia login obrigatório. Por que ficou opcional?',
+  a:['Por causa do funcionamento offline. Um app que exige login na primeira abertura trava o feirante sem sinal. Os dados pertencem ao estabelecimento e ficam no aparelho. A conta só liga o backup. A mudança está registrada e justificada no texto.']},
+ {n:'alta', q:'Como você sabe que o app funciona? Como testou?',
+  a:['Em duas camadas. 281 testes automatizados das regras de negócio, com as consultas rodando contra um SQLite real. E testes manuais no aparelho Android a cada fase, inclusive o roteiro do backup contra o Supabase real e o teste do APK final.',
+     'O que não foi feito é teste com usuários reais. Essa é a primeira limitação e o primeiro trabalho futuro.']},
+ {n:'alta', q:'O que seu app tem que os concorrentes não têm?',
+  a:['O checklist já vem com a RDC 216 pronta e se adapta ao tipo do negócio, sem sensores e sem precisar montar questionário. Funciona sem internet. É pensado para o pequeno.',
+     'Com humildade. Os concorrentes automatizam mais (sensores, IA). Eu não fiz estudo de campo comparando custo nem adequação, e isso fica como trabalho futuro.']},
+ {n:'alta', q:'Como o checklist se adapta ao tipo de estabelecimento?',
+  a:['Pela tabela item_aplicabilidade, com 447 pares perfil × item. A consulta faz um JOIN com ela e só passam os itens do perfil. Feirante e ambulante ficam com 57 itens porque não recebem os itens de edificação, ventilação, instalações sanitárias, reservatório e controle químico por empresa.']},
+ {n:'media', q:'Por que não existe uma nota geral do estabelecimento?',
+  a:['Num mês há cerca de 26 diárias para uma auditoria. Qualquer média entre elas seria dominada pelas diárias e esconderia a auditoria. Nenhuma norma ou roteiro de vigilância combina inspeções de periodicidades diferentes num número só. Por isso o app mostra quatro leituras separadas: a diária de hoje, a rotina do mês, a última auditoria e a água.']},
+ {n:'media', q:'Por que o score não é gravado no banco?',
+  a:['Porque ele pode ser calculado a partir das respostas. Se fosse gravado, haveria dois lugares com a mesma informação, e eles poderiam discordar. Derivar sempre garante que a nota corresponde às respostas. E como a conta parte da tabela resposta, a nota de uma inspeção antiga não muda quando o checklist muda.']},
+ {n:'media', q:'De onde vêm as frequências das trilhas?',
+  a:['A única fixada pela norma é a do reservatório de água, semestral (180 dias). A diária é a rotina de boas práticas. A periódica é configurável no cadastro. As frequências são regra de negócio do app, e o texto diz isso.']},
+ {n:'media', q:'O que é pendência, e por que não entra no score?',
+  a:['Pendência é item previsto na diária que ficou sem resposta depois que a etapa encerrou (a janela fechou, a diária foi concluída ou o dia passou). Não entra no score porque não verificar é diferente de verificar e estar errado. Ela aparece à parte, por etapa, como medida de adesão.']},
+ {n:'media', q:'O usuário pode burlar a trava de horário?',
+  a:['Pode, e o texto diz isso. A trava usa o relógio do aparelho e o horário cadastrado, que o usuário pode mudar. O app registra e orienta. Ele não é ferramenta de fiscalização contra quem quer fraudar.']},
+ {n:'media', q:'Como funciona o backup? E se o usuário trocar de celular?',
+  a:['Mão única, do aparelho para a nuvem. Gatilhos no SQLite marcam o que mudou, e só isso é enviado. A RLS do Supabase isola os dados de cada conta. No celular novo, com o app vazio, o usuário entra na conta e restaura. Juntar dados de dois aparelhos (sincronização de duas vias) é trabalho futuro.']},
+ {n:'media', q:'Por que o "corrigi na hora" não melhora o score?',
+  a:['Porque o item estava inadequado no momento da inspeção. Esconder isso da nota seria maquiar a inspeção. O "corrigi na hora" só evita que o item vire ação corretiva, que é para problemas que precisam de planejamento.']},
+ {n:'media', q:'Por que usar a faixa da RDC 275 se ela é da indústria?',
+  a:['Porque a RDC 216 não classifica, e a 275 é a única lista oficial com grupos de atendimento. Usei só na auditoria periódica, que é a inspeção completa, e a tela declara que o critério é adaptado. Há precedente na literatura (Ferreira et al., 2011). A faixa é calculada pela contagem simples, sem peso, porque a lista da 275 não tem peso.']},
+ {n:'media', q:'Por que React Native e não Flutter ou nativo?',
+  a:['Um código para Android e iOS, JavaScript/TypeScript (ecossistema grande), e o Expo resolve build, SQLite, notificações e PDF sem configurar código nativo. Para um projeto de uma pessoa, isso reduz muito o trabalho.']},
+ {n:'media', q:'O que acontece com os dados quando o app é atualizado?',
+  a:['O banco tem versão (PRAGMA user_version). Cada atualização traz os blocos de migração que faltam, e só eles rodam. Os dados do usuário ficam. O catálogo da norma é reescrito pelo seed quando a versão do seed sobe.']},
+ {n:'media', q:'Como os itens da norma foram conferidos?',
+  a:['Os 89 itens citam artigos que existem e tratam do assunto do item, conferidos contra o texto oficial do Ministério da Saúde (reprodução do DOU de 16/09/2004). Os 32 diários foram comparados um a um. Correções foram feitas onde o texto do app dizia mais que a norma. Um teste também garante que todo artigo citado no plano pronto existe.']},
+ {n:'base', q:'O que é um POP?',
+  a:['Procedimento Operacional Padronizado. Instrução escrita, objetiva, de uma operação de rotina. A RDC 216 exige quatro: higienização de instalações, equipamentos e móveis; controle de vetores e pragas; higienização do reservatório; higiene e saúde dos manipuladores.']},
+ {n:'base', q:'Qual a diferença entre a RDC 216 e a RDC 275?',
+  a:['A 216 é de serviços de alimentação (restaurante, lanchonete etc.). A 275 é de indústrias produtoras de alimentos e traz a lista de verificação com grupos de atendimento. O app é baseado na 216 e só empresta as faixas da 275, de forma adaptada.']},
+ {n:'base', q:'Por que a diária fica aberta o dia todo?',
+  a:['Porque dos 32 itens diários só 11 dá para conferir antes de abrir. 19 só existem com a operação rodando, e 2 a norma liga ao fim do trabalho. Por isso a diária é organizada em três etapas (antes de abrir, durante o serviço, no fechamento) e concluída no fechamento.']},
+ {n:'base', q:'O que é a rotina guiada?',
+  a:['As 11 verificações (12 nos perfis móveis) que reagrupam os 32 itens diários em perguntas que se respondem de uma vez no meio do expediente, citando os artigos que cada uma cobre. A norma não é reescrita. O banco continua gravando resposta item a item, e o score é o mesmo.']},
+ {n:'base', q:'Qual foi a maior dificuldade técnica?',
+  a:['Escolha uma que você viveu e saiba contar. Boas opções: a migração v6 que travou o aparelho e virou a v7 de reparo; o expo-notifications que derrubava o app no import; a meia-noite reabrindo a diária de ontem; ou o fuso horário (data UTC jogando a diária das 21h30 para o dia seguinte, resolvido com dia_local).']},
+ {n:'base', q:'O que você faria diferente?',
+  a:['Testar com usuários reais mais cedo, logo depois do primeiro protótipo, em vez de só no fim. E prototipar a navegação antes de implementar, porque o redesenho das abas veio depois.']},
+];
+
+const LS = 'guia-banca-sei';
+let sei = {};
+try { sei = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { sei = {}; }
+function salvar(){ try { localStorage.setItem(LS, JSON.stringify(sei)); } catch (e) {} }
+
+const rot = {alta:'Alta', media:'Média', base:'Base'};
+const cont = document.getElementById('qas');
+PERGUNTAS.forEach((p, i) => {
+  const d = document.createElement('details');
+  d.className = 'qa' + (sei[i] ? ' feito' : '');
+  const s = document.createElement('summary');
+  const t = document.createElement('span'); t.className = 'tag t-' + p.n; t.textContent = rot[p.n];
+  const q = document.createElement('span'); q.className = 'q'; q.textContent = p.q;
+  s.append(q, t);
+  const a = document.createElement('div'); a.className = 'ans';
+  p.a.forEach(txt => { const el = document.createElement('p'); el.textContent = txt; a.append(el); });
+  const lab = document.createElement('label'); lab.className = 'sei';
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'sei-' + i; cb.checked = !!sei[i];
+  cb.addEventListener('change', () => { sei[i] = cb.checked; d.classList.toggle('feito', cb.checked); salvar(); progresso(); });
+  lab.append(cb, document.createTextNode('Já sei responder sem olhar'));
+  a.append(lab);
+  d.append(s, a);
+  cont.append(d);
+});
+function progresso(){
+  const tot = PERGUNTAS.length, ok = PERGUNTAS.filter((_, i) => sei[i]).length;
+  document.getElementById('progTxt').textContent = ok + ' de ' + tot;
+  document.getElementById('progBar').style.width = (100 * ok / tot) + '%';
+}
+progresso();
+document.getElementById('abrirTodas').onclick = () => cont.querySelectorAll('details').forEach(d => d.open = true);
+document.getElementById('fecharTodas').onclick = () => cont.querySelectorAll('details').forEach(d => d.open = false);
+document.getElementById('zerar').onclick = () => { sei = {}; salvar(); cont.querySelectorAll('input').forEach(c => c.checked = false); cont.querySelectorAll('details').forEach(d => d.classList.remove('feito')); progresso(); };
+
+const LD = 'guia-banca-dia';
+let dia = {};
+try { dia = JSON.parse(localStorage.getItem(LD) || '{}'); } catch (e) { dia = {}; }
+document.querySelectorAll('#checkDia input').forEach(c => {
+  c.checked = !!dia[c.id];
+  c.addEventListener('change', () => { dia[c.id] = c.checked; try { localStorage.setItem(LD, JSON.stringify(dia)); } catch (e) {} });
+});
+</script>

@@ -1,0 +1,43 @@
+@startuml arquitetura
+' Arquitetura em camadas do SafeFood. Todo o núcleo roda no aparelho, sem internet.
+skinparam componentStyle rectangle
+
+node "Aparelho (Android)" {
+  package "Telas — app/ e components/ (expo-router)" as T {
+    [Hoje] 
+    [Conformidade]
+    [Estabelecimento]
+    [ExecucaoInspecao]
+    [Resultado / Plano de ação]
+  }
+  [Estado global\nstore/ (Zustand)] as Z
+  [Consultas ao banco\ndb/consultas.ts\ndb/periodicidade.ts\ndb/relatorio.ts] as C
+  package "Regras de negócio puras (sem banco, testadas)" as P {
+    [vencimento.ts\nfuncionamento.ts\ndatas.ts]
+    [janela.ts\npendencia.ts\nalertaEtapa.ts]
+    [acao.ts\nfaixa.ts\nsequencia.ts\nreincidencia.ts]
+    [relatorioHtml.ts]
+  }
+  package "Recursos do aparelho (carregados sob demanda)" as R {
+    [notificacoes.ts\n(expo-notifications)] as NOT
+    [exportarPdf.ts\n(expo-print, expo-sharing)] as PDF
+  }
+  database "SQLite local\n(expo-sqlite)\nschema.ts + seed.ts" as DB
+  [Dados da norma\ndata/rdc216.ts\ndata/rotina-diaria.ts\ndata/planos-acao.ts] as D
+  [Backup\nbackup.ts + sincronizacao.ts] as B
+}
+cloud "Supabase (opcional)\nAuth + Postgres com RLS" as SB
+
+T --> Z
+T --> C
+C --> P
+T ..> P : regras de exibição
+C --> DB
+D --> DB : seed
+T --> NOT
+T --> PDF
+NOT --> P
+PDF --> P
+B --> DB
+B ..> SB : mão única,\nsó com conta e internet
+@enduml

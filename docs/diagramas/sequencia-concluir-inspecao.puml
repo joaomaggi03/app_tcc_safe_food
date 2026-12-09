@@ -1,0 +1,33 @@
+@startuml sequencia-concluir-inspecao
+' O que acontece quando o usuário conclui uma inspeção.
+' Fonte: components/ExecucaoInspecao.tsx (concluir) e db/consultas.ts.
+actor "Responsável" as U
+participant "ExecucaoInspecao\n(tela)" as T
+participant "db/consultas.ts" as C
+database "SQLite" as DB
+participant "db/notificacoes.ts" as N
+participant "db/sincronizacao.ts" as S
+cloud "Supabase" as SB
+
+U -> T : responde cada item
+loop a cada resposta
+  T -> C : salvarResposta(inspecao, item, resposta)
+  C -> DB : INSERT ... ON CONFLICT DO UPDATE (resposta)
+end
+U -> T : Concluir
+T -> C : concluirInspecao(id, itensPrevistos)
+C -> DB : UPDATE inspecao SET status = 'concluida',\n total_itens, itens_previstos, dia_local
+C -> C : gerarAcoesDaInspecao(id)
+C -> DB : INSERT OR IGNORE INTO acao\n(um por item inadequado sem\n"corrigido na hora")
+T ->> N : encerrarAndamento(trilha)
+T ->> N : reagendarAlertas(estabelecimento)\n(cancela tudo e reagenda)
+T ->> S : fazerBackup()
+alt tem conta e internet
+  S -> DB : lê o que mudou desde o último envio
+  S -> SB : upsert (exclusões antes das linhas)
+else sem conta ou offline
+  S --> T : não faz nada
+end
+T -> T : abre /resultado?id=...
+note right of T : O score não é gravado.\nA tela de resultado o calcula\na partir da tabela resposta\n(scoreDaInspecao).
+@enduml

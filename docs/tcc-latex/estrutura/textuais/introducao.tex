@@ -1,0 +1,33 @@
+% INTRODUÇÃO-------------------------------------------------------------------
+
+\chapter{INTRODUÇÃO}
+
+Ferramentas digitais vêm sendo usadas para automatizar tarefas repetitivas no setor de serviços. Na segurança dos alimentos, elas podem substituir os registros em papel exigidos pela \href{https://bvsms.saude.gov.br/bvs/saudelegis/anvisa/2004/res0216_15_09_2004.html}{Resolução da Diretoria Colegiada (RDC) nº 216/2004} da Agência Nacional de Vigilância Sanitária (ANVISA).
+
+Essa norma exige que os serviços de alimentação disponham de um Manual de Boas Práticas e de Procedimentos Operacionais Padronizados (POP), e que mantenham registros das operações \cite{RDC216_2004}. Nos pequenos estabelecimentos, esse controle costuma ser feito em papel, prática que as plataformas digitais do setor se propõem a substituir \cite{SiteChecklist, SiteFoodDocs}. Já existem plataformas que automatizam o monitoramento sanitário, algumas com sensores, mas elas são voltadas a empresas maiores, como mostra o \autoref{chap:fundamentacaoTeorica}, e os pequenos negócios ainda carecem de soluções acessíveis e focadas na sua realidade.
+
+\section{Justificativa}
+
+Micro e pequenos empreendedores, como proprietários de \textit{food trucks} e lanchonetes, enfrentam grandes desafios para cumprir a complexa legislação sanitária \cite{Oliveira2020, AguiarCosta2018}. As soluções tecnológicas analisadas neste trabalho, voltadas principalmente ao setor corporativo, dependem de sensores de \textit{hardware}, de questionários configurados pela própria empresa ou de normas internacionais \cite{SiteTracqfood2024, SiteChecklist, SiteFoodDocs}, o que, na avaliação deste trabalho, cria barreiras de custo e de conhecimento técnico para o pequeno empreendedor.
+
+Estudos que aplicaram listas de verificação baseadas na RDC nº 216/2004 mostram que a adequação desses estabelecimentos costuma ser baixa. Em 34 serviços de alimentação do interior do Ceará, a maioria atingiu no máximo 75\% de conformidade \cite{Oliveira2020}. Entre 11 vendedores ambulantes de um \textit{campus} universitário em Fortaleza, nenhum alcançou a faixa de maior adequação \cite{AguiarCosta2018}. Por falta de alternativas, o pequeno empreendedor continua recorrendo a planilhas impressas e pranchetas. Esse controle manual é lento, desorganizado e altamente suscetível a erros. Falhas ou omissões no monitoramento podem gerar consequências jurídicas e financeiras graves durante uma inspeção da Vigilância Sanitária, resultando em multas, Processos Administrativos Sanitários (PAS) e até na interdição do estabelecimento \cite{RDC216_2004, Lei6437_1977}.
+
+Diante desse cenário, este trabalho buscou automatizar e simplificar a adequação sanitária para pequenos operadores. A solução consistiu no desenvolvimento do SafeFood, um aplicativo móvel acessível e confiável, que fornece \textit{checklists} dinâmicos e nativamente alinhados às exigências da RDC nº 216/2004.
+
+\section{Objetivos}
+
+Abaixo são apresentados os objetivos geral e específicos deste projeto.
+
+\subsection{Objetivo Geral}
+
+Implementar um aplicativo móvel para automatizar o fluxo de trabalho de pequenos estabelecimentos de alimentação, facilitando o monitoramento da adequação sanitária e a gestão de \textit{checklists} com base na legislação vigente.
+
+Neste trabalho, pequenos estabelecimentos são os serviços de alimentação de micro e pequenos empreendedores em que o próprio dono, ou uma equipe reduzida, responde pelo controle sanitário. São exemplos os restaurantes, as lanchonetes, as padarias, os \textit{food trucks}, os feirantes e os ambulantes, que correspondem aos seis tipos de estabelecimento atendidos pelo aplicativo. O termo não segue um critério legal de porte, como faturamento ou número de empregados, pois o que muda as exigências da RDC nº 216/2004 é a estrutura do local, e não o seu tamanho.
+
+\subsection{Objetivos Específicos}
+
+Para alcançar o objetivo geral, foram definidos três objetivos específicos. O primeiro é estudar \textit{softwares} e aplicações de mercado voltadas ao monitoramento sanitário e à gestão de qualidade. O segundo é levantar e traduzir as exigências legais da RDC nº 216/2004 para a construção de \textit{checklists} dinâmicos adaptáveis ao tipo de cada estabelecimento. Por fim, o terceiro é implementar o sistema utilizando tecnologias modernas para desenvolvimento móvel, especificamente React Native, Supabase e SQLite.
+
+\section{Organização do Trabalho}
+
+Este trabalho está estruturado da seguinte forma. O \autoref{chap:fundamentacaoTeorica} apresenta a fundamentação teórica sobre as boas práticas sanitárias e analisa aplicativos similares disponíveis no mercado. O \autoref{chap:proposta} descreve o desenvolvimento do \textit{software}, detalhando as tecnologias adotadas, a metodologia e as funcionalidades implementadas. O \autoref{chap:resultados} apresenta os resultados obtidos com o trabalho, que são a base de dados construída a partir da norma, o aplicativo em funcionamento, os testes realizados, o atendimento a cada requisito e o cronograma realizado. Por fim, o \autoref{chap:conclusao} apresenta as considerações finais, as limitações e os trabalhos futuros.

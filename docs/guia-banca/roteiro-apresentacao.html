@@ -1,0 +1,170 @@
+<title>Roteiro da Fala SafeFood</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: coluna única de leitura; cada slide é uma linha do tempo com o minuto planejado à esquerda. */
+:root{
+  --bg:#f6f8fa; --surface:#ffffff; --fg:#17242e; --muted:#58656f; --line:#d9e1e7;
+  --accent:#006DB2; --accent-soft:#e3f0f8; --yellow:#c99a00; --yellow-soft:#fbf3d6; --crit:#a3245c; --crit-soft:#f8e3ec; --ok:#1f7a4d;
+  --f-display:"Fraunces",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e171e; --surface:#15222c; --fg:#e4edf3; --muted:#9fb1bd; --line:#27394a;
+  --accent:#5fb4ec; --accent-soft:#16344a; --yellow:#f0c94a; --yellow-soft:#3a3014; --crit:#f08ab6; --crit-soft:#3d1a2a; --ok:#6fd3a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e171e; --surface:#15222c; --fg:#e4edf3; --muted:#9fb1bd; --line:#27394a;
+  --accent:#5fb4ec; --accent-soft:#16344a; --yellow:#f0c94a; --yellow-soft:#3a3014; --crit:#f08ab6; --crit-soft:#3d1a2a; --ok:#6fd3a0; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:600 clamp(30px,5vw,42px)/1.12 var(--f-display);margin:10px 0 12px;text-wrap:balance}
+h2{font:600 24px/1.2 var(--f-display);margin:44px 0 10px;text-wrap:balance}
+p{margin:0 0 12px}
+.lead{font-size:18px;color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0 8px}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.tip b{display:block;font-size:13px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-family:var(--f-mono);margin-bottom:4px}
+
+.timer{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:20px 0 8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.clock{font:600 28px/1 var(--f-mono);font-variant-numeric:tabular-nums;min-width:96px}
+.timer .hint{font-size:14px;color:var(--muted);flex:1;min-width:180px}
+button{font:500 14px var(--f-body);border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.prim{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+
+.bloco{font:600 13px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:34px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.slide{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;margin:0 0 14px}
+.marca{text-align:right;padding-top:14px}
+.marca .t{font:600 15px/1.2 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+.marca .d{font:500 12px/1.4 var(--f-mono);color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;min-width:0}
+.card.atual{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.card h3{margin:0 0 8px;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.card h3 .n{font:600 13px var(--f-mono);color:var(--muted);flex:none}
+.fala{font-size:16px;line-height:1.65;margin:0 0 10px}
+.tela{font-size:13px;color:var(--muted);background:var(--bg);border-radius:6px;padding:4px 10px;margin:0 0 10px}
+.tela b{color:var(--accent);font-weight:600}
+.ponte{font-size:14px;color:var(--muted);margin:0}
+.ponte b{color:var(--fg);font-weight:600}
+.alerta{margin:10px 0 0;font-size:14px;background:var(--crit-soft);border-radius:8px;padding:8px 12px}
+.alerta b{color:var(--crit)}
+.demo ol{margin:4px 0 10px;padding-left:22px}
+.demo li{margin-bottom:6px}
+.corte{font-size:13px;font-family:var(--f-mono);color:var(--yellow);background:var(--yellow-soft);padding:2px 8px;border-radius:5px;margin-left:auto;white-space:nowrap}
+@media (max-width:560px){.slide{grid-template-columns:minmax(0,1fr)}.marca{text-align:left;padding-top:0;display:flex;gap:10px;align-items:baseline}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Banca do TCC · 27 slides · cerca de 26 minutos</div>
+  <h1>Roteiro da fala do SafeFood</h1>
+  <p class="lead">O slide mostra o quê. Você conta o porquê, com um exemplo. Cada cartão diz o que já está na tela, para você não repetir, e traz a fala com o motivo e o exemplo. A coluna da esquerda é o minuto em que você deve <b>terminar</b> aquele slide.</p>
+
+  <div class="tips">
+    <div class="tip"><b>Ritmo</b>Umas 130 palavras por minuto. Se estiver correndo, respire entre os slides.</div>
+    <div class="tip"><b>Pontos de controle</b>Fim do slide 10 em 9:40, início da demonstração em 19:40, início da conclusão em 23:40.</div>
+    <div class="tip"><b>Se atrasar</b>Encurte os slides marcados com "pode encurtar". Nunca corte a demonstração nem as limitações.</div>
+  </div>
+
+  <div class="timer" role="group" aria-label="Cronômetro de ensaio">
+    <span class="clock" id="clock" aria-live="off">00:00</span>
+    <button type="button" class="prim" id="start">Iniciar ensaio</button>
+    <button type="button" id="reset">Zerar</button>
+    <span class="hint" id="hint">O cronômetro destaca o slide em que você deveria estar.</span>
+  </div>
+
+  <div id="lista"></div>
+
+  <h2>Depois da última fala</h2>
+  <p>Agradeça à banca e ao orientador e diga "fico à disposição para as perguntas". Não leia as referências. Deixe o slide de referências na tela enquanto a banca pergunta.</p>
+</div>
+
+<script>
+const B = [
+ {"bloco": "Abertura"},
+ {"n": 1, "t": "Capa", "d": 40, "tela": "Título, seu nome e o orientador.", "fala": "Boa tarde a todos. Meu nome é João Lucas Maggi e vou apresentar o meu Trabalho de Conclusão de Curso. Ele trata de um problema bem prático, que é como um pequeno negócio de alimentação consegue cumprir a norma sanitária no dia a dia. A minha proposta é o SafeFood, um aplicativo baseado na RDC 216 da ANVISA. O trabalho foi orientado pelo professor Alexandre Feitosa.", "ponte": "Para chegar lá, a apresentação segue esta ordem."},
+ {"n": 2, "t": "Roteiro", "d": 30, "tela": "As seis partes da apresentação.", "fala": "Primeiro, a norma e por que ela é difícil de cumprir para quem é pequeno. Depois, o que o mercado já oferece. Em seguida, como o aplicativo foi construído e o que ele entrega. A parte principal é a demonstração no celular. E fecho com o que o trabalho conseguiu e o que ainda falta.", "ponte": "Começando pela norma."},
+ {"bloco": "Introdução"},
+ {"n": 3, "t": "A RDC nº 216/2004 da ANVISA", "d": 75, "tela": "As doze seções, o Manual, os quatro POPs, a fiscalização e as sanções.", "fala": "A RDC 216 é a norma de boas práticas para quem serve comida. Ela vai do restaurante ao ambulante. O que pesa para o pequeno é que ela é escrita como texto de lei, artigo por artigo, e muito concreta. Por exemplo, o alimento cozido tem que chegar a 70 graus em todas as partes, e o manipulador tem que lavar as mãos em momentos definidos, como ao chegar e depois de ir ao sanitário. Além disso, ela pede documentos, como o Manual de Boas Práticas e os quatro POPs. Quem cobra é a vigilância sanitária do município, e o descumprimento pode virar multa ou interdição.", "ponte": "E, na prática, como os pequenos estão diante dela?", "alerta": "Os quatro POPs: higienização, pragas, reservatório de água e higiene e saúde dos manipuladores. Não leia a lista do slide, ela já está lá."},
+ {"n": 4, "t": "O problema", "d": 75, "tela": "Os dois números dos estudos (até 75% e 0 de 11).", "fala": "Os dois números do slide vêm de estudos que aplicaram listas da própria RDC 216. No Ceará, a maioria dos 34 serviços avaliados por Oliveira e colegas não passou de 75%. E dos 11 ambulantes avaliados por Aguiar e Costa, nenhum chegou à faixa mais alta. Ou seja, o problema não é só falta de vontade. Num negócio pequeno, quem cozinha é quem atende e quem cuida da limpeza, e o controle, quando existe, fica numa ficha de papel. No papel é difícil perceber o que se repete e o que já venceu. E as plataformas digitais do setor foram pensadas para operações maiores.", "ponte": "Foi daí que saiu o objetivo.", "alerta": "Não diga que as plataformas \"não servem\" ao pequeno. Isso não foi medido."},
+ {"n": 5, "t": "Objetivos", "d": 45, "tela": "O objetivo geral e os três específicos.", "fala": "O objetivo foi levar a norma para dentro de um aplicativo que o próprio dono consiga usar. Os três objetivos específicos são, na verdade, três passos em sequência. Primeiro entender o que já existe, para não refazer o que o mercado já faz bem. Depois transformar a norma em checklist, que é a parte mais trabalhosa. E por fim construir o aplicativo.", "ponte": "O primeiro passo foi olhar o mercado."},
+ {"bloco": "Fundamentação"},
+ {"n": 6, "t": "Soluções do mercado", "d": 90, "tela": "As três ferramentas, com uma frase sobre cada uma.", "fala": "São três ferramentas boas, e cada uma aposta numa coisa diferente. O TraqFood, da Mérieux NutriSciences, aposta em sensor. Ele mede a temperatura sozinho, mas o estabelecimento precisa comprar o equipamento. O Checklist Fácil, da Softplan, aposta em flexibilidade. Ele serve para qualquer área, mas é a empresa que precisa montar os próprios questionários, ou seja, precisa já saber o que a norma pede. E o FoodDocs aposta em inteligência artificial, mas foi feito para normas internacionais, como a ISO 22000, e é cobrado em dólar. Na avaliação deste trabalho, o que as três têm em comum é que pressupõem dinheiro ou conhecimento técnico que o pequeno nem sempre tem.", "ponte": "Colocando lado a lado, fica claro onde está o espaço."},
+ {"n": 7, "t": "Análise comparativa", "d": 45, "tela": "A tabela de funcionalidades.", "fala": "A coluna do SafeFood é a única com o checklist da RDC 216 já pronto e com filtro pelo tipo de estabelecimento. É essa a lacuna que o trabalho ocupa. Mas a tabela também mostra o que eu escolhi não fazer. Sem sensor e sem inteligência artificial, o app automatiza menos. Foi uma troca consciente, em favor de algo simples e barato.", "ponte": "Agora, como ele foi construído."},
+ {"bloco": "Desenvolvimento"},
+ {"n": 8, "t": "Tecnologias e ferramentas", "d": 60, "tela": "As quatro tecnologias e as ferramentas de apoio.", "fala": "Cada tecnologia foi escolhida por um motivo. React Native, porque um único código gera Android e iOS. Expo, porque permitiu testar no celular desde o primeiro dia e trouxe prontas as notificações e o PDF. SQLite, porque o feirante pode estar sem sinal, então o banco tem que morar no próprio celular. E o Supabase só cuida do login e do backup, e as duas coisas são opcionais. Como apoio, usei o Claude Code, um assistente de programação com inteligência artificial. As decisões, os testes no aparelho e a revisão final foram minhas.", "ponte": "E o jeito de organizar o trabalho.", "alerta": "Supabase é login e BACKUP, não \"o banco\". Se perguntarem quanto a IA escreveu, seja honesto e use o mesmo tom em todas as respostas."},
+ {"n": 9, "t": "Metodologia de desenvolvimento", "d": 60, "corte": true, "tela": "Os princípios do Scrum Solo e as oito fases.", "fala": "Como trabalhei sozinho, usei o Scrum Solo, que adapta o Scrum para uma pessoa. A regra que eu mais segui foi entregar uma fase por vez, sempre funcionando no celular antes de começar a próxima. Por exemplo, o score só foi feito depois que a inspeção já gravava as respostas, porque ele é calculado a partir delas. As reuniões com o orientador funcionaram como revisão, e algumas funcionalidades nasceram delas.", "ponte": "O resultado dessas fases é esta arquitetura."},
+ {"n": 10, "t": "Arquitetura do aplicativo", "d": 60, "tela": "O diagrama e as quatro características.", "fala": "A ideia central é separar a tela da regra. A tela só mostra e chama funções. Regras como o vencimento das trilhas e as pendências ficam em módulos separados, que dá para testar no computador sem abrir o app. Isso se pagou no meio do projeto. As abas do app eram Início, Nova Inspeção e Histórico, e eu redesenhei tudo para Hoje, Conformidade e Estabelecimento. Como as regras estavam separadas, nenhum teste precisou mudar.", "ponte": "E dentro do banco, três decisões."},
+ {"n": 11, "t": "Modelo de dados", "d": 60, "tela": "Doze tabelas, as três decisões e as treze migrações.", "fala": "As três decisões respondem a três riscos. Tratar a norma como dado evita que corrigir o texto de um item exija mexer no código. Não gravar o que se calcula evita ter um score salvo que discorde das respostas. E congelar a inspeção evita reescrever o passado. Se o dono muda o horário de funcionamento hoje, a diária de ontem continua com o horário de ontem. O banco passou por treze versões, e o app aplica só as que faltam no aparelho, sem perder os dados de quem já usava.", "ponte": "E o que tem dentro desse catálogo."},
+ {"n": 12, "t": "A norma estruturada em dados", "d": 45, "corte": true, "tela": "89 itens, 12 seções, 6 perfis, 32/55/2, 16 críticos, 447 regras.", "fala": "A norma não traz uma lista pronta. Cada exigência virou um item, com o artigo citado, e a divisão em diária, periódica e semestral é decisão do app, porque a norma quase nunca diz a frequência. A exceção é a água. A higienização do reservatório e o laudo de potabilidade têm prazo de seis meses na própria norma, e é por isso que a trilha semestral existe.", "ponte": "As 447 regras são o que faz o checklist mudar de um negócio para outro.", "alerta": "Os números estão no slide. Se precisar falar, são 32 diários, 55 periódicos e 2 semestrais, e 447 regras, não 847."},
+ {"n": 13, "t": "Checklist dinâmico por tipo", "d": 45, "tela": "A tabela por perfil e o que muda.", "fala": "Na prática, o feirante não precisa responder sobre piso, ventilação ou reservatório, porque ele não tem prédio. Em troca, recebe os itens de transporte. Por isso ele fica com 57 itens, e um restaurante com 86. E se ainda sobrar algo que não vale para aquele negócio, o próprio usuário marca Não se Aplica, e o item some das próximas inspeções.", "ponte": "Com isso, os requisitos da proposta.", "alerta": "Food truck tem 75 itens, não 35."},
+ {"n": 14, "t": "Requisitos funcionais atendidos", "d": 30, "corte": true, "tela": "A tabela dos nove requisitos.", "fala": "Os nove requisitos da proposta foram implementados, e vários deles vão aparecer na demonstração. Três deles mudaram no caminho, e vale explicar por quê.", "ponte": "São estes três."},
+ {"n": 15, "t": "Adaptações em relação à proposta", "d": 60, "tela": "RF 01, RF 05 e RF 03 com a adaptação de cada um.", "fala": "As três mudanças vieram do mesmo lugar, que foi olhar o uso real. O login ficou opcional porque um app que exige conta não abre sem internet no primeiro acesso, e isso trava justamente o feirante na rua. As verificações viraram três trilhas porque conferir as mãos e conferir o reservatório não têm a mesma frequência. E o filtro passou a ser pelo tipo, e não pelo porte, porque a norma não muda com o tamanho do negócio, muda com a estrutura. Um restaurante pequeno tem as mesmas exigências de prédio que um grande.", "ponte": "Agora, a conta da conformidade."},
+ {"n": 16, "t": "Score de conformidade", "d": 60, "tela": "A fórmula e o exemplo com 63% e 70%.", "fala": "Vou fazer a conta do exemplo. São 6 críticos e 13 comuns adequados. Seis vezes três mais treze dá 31. Com os inadequados, o total avaliado pesa 49. 31 de 49 dá 63%. Se todo item valesse um, seriam 19 de 27, 70%. Os sete pontos de diferença são os cinco críticos reprovados. Esse é o motivo do peso. Uma falha grave não pode ficar escondida na média. E o peso três é decisão do app, porque a RDC não gradua os requisitos.", "ponte": "Vamos ver como isso aparece nas telas.", "alerta": "O roteiro do Rio é precedente para classificar por gravidade, e não para o número 3."},
+ {"bloco": "Resultados"},
+ {"n": 17, "t": "O aplicativo: inspeção e aba Hoje", "d": 45, "tela": "Duas capturas e a lista das três abas.", "fala": "Cada aba responde a uma pergunta do dono. Hoje responde \"o que eu faço agora\". Conformidade responde \"como eu estou\". Estabelecimento, \"como o app está configurado\". Na inspeção, o item aparece em poucas palavras, porque a pessoa está no meio do expediente. Quem quiser o texto completo toca e abre.", "ponte": "Quando a inspeção termina, vem o resultado."},
+ {"n": 18, "t": "Resultado de uma rotina diária", "d": 60, "tela": "As três partes da tela de resultado.", "fala": "A tela é lida de cima para baixo, na ordem de importância. Primeiro, como foi o dia, com o score e os críticos. Depois, o que fazer, com os itens a corrigir e o prazo de cada um. E por último os detalhes. Um deles é a pendência, que é o item que ninguém respondeu antes de a etapa fechar. Ela fica fora do score porque não verificar é diferente de verificar e estar errado. Por isso ela aparece ao lado do score, e não dentro dele.", "ponte": "Os itens a corrigir viram o plano de ação."},
+ {"n": 19, "t": "Plano de ação corretiva", "d": 60, "tela": "A captura do plano e o plano pronto de pragas no PDF.", "fala": "Cada item inadequado ganha uma ação, mas uma só. Se a borracha da geladeira falha cinco dias seguidos, é um conserto só, e não cinco. Na diária, o \"Corrigi na hora\" serve para o que se resolve na hora, como uma touca esquecida. Aí não nasce ação, mas o item continua inadequado no score. Para o controle de pragas, há um plano pronto, com oito passos, e cada passo cita o artigo da norma de onde saiu. Escolhi pragas porque vale para os seis perfis e a correção está quase toda escrita na própria norma.", "ponte": "Tudo isso pode sair do celular num relatório."},
+ {"n": 20, "t": "Relatório em PDF", "d": 45, "tela": "A primeira página do PDF e o que ele traz.", "fala": "O PDF é gerado no celular, sem internet, e sai pelo compartilhamento do próprio sistema, por WhatsApp ou e-mail. Ele traz a inspeção inteira, inclusive a hora de cada resposta. Na auditoria periódica, mostra também a faixa da RDC 275. Essa norma é da indústria, mas tem faixas de classificação, que a 216 não tem. Por isso ela entra como critério adaptado, e o relatório diz isso.", "ponte": "Além do que foi proposto, o app ganhou mais algumas coisas.", "alerta": "Faixas da RDC 275: 76 a 100%, 51 a 75% e até 50%."},
+ {"n": 21, "t": "Funcionalidades além da proposta", "d": 45, "corte": true, "tela": "A tabela com origem de cada funcionalidade.", "fala": "A tabela mostra de onde veio cada uma. As do orientador mudaram a diária, que passou a ter horário e a registrar o que ficou sem resposta. Das minhas, a que eu mais gosto é a reincidência. Se um item já falhou antes, ele aparece com um aviso, por exemplo, \"inadequado em 3 das últimas 7 diárias\". É o tipo de coisa que no papel ninguém percebe.", "ponte": "E como eu garanti que tudo isso funciona."},
+ {"n": 22, "t": "Testes", "d": 45, "tela": "281 testes, 21 arquivos, SQLite real e o que foi testado no aparelho.", "fala": "Os testes cuidam principalmente das regras, que é onde um erro passa despercebido. Um exemplo é a sequência de dias. Quando acrescentei os dias de funcionamento, a primeira versão checava se o dia era de expediente antes de checar se havia inspeção. Um teste mostrou o erro. Quem fazia a inspeção num dia de folga não ganhava aquele dia na sequência. E as consultas rodam contra um SQLite de verdade, não contra uma imitação. No celular, cada fase foi testada antes de passar para a próxima.", "ponte": "Agora, o aplicativo funcionando."},
+ {"bloco": "Demonstração"},
+ {"n": 23, "t": "Demonstração do protótipo", "d": 240, "demo": true, "tela": "As seis etapas numeradas da demonstração. Use a lista como guia enquanto mostra o celular.", "fala": "Coloque o celular em modo avião e diga \"o aplicativo funciona sem internet\". Narre o que está fazendo como o dono faria, e não como programador. Siga esta ordem.", "passos": ["Hoje. Mostre o cartão \"Dia concluído\" (87, 10 críticos ok, 2 pendências) e a sequência de dias. Fale: \"a rotina diária de hoje já foi feita. Cada etapa só aceita resposta na sua janela de horário\".", "Resultado da diária. Toque no cartão e mostre o score e os críticos. Em \"Itens a corrigir\", o 4.8.18 aparece como \"Corrigido na hora\": é aí que você explica esse botão. Mostre também as pendências do fechamento (2) e \"onde você perdeu ponto\".", "PDF. Na mesma tela, toque em \"Exportar relatório em PDF\". Quando abrir a janela de compartilhar, diga \"sai por WhatsApp, e-mail, Drive\" e feche. Não abra o arquivo, para os contatos ficarem pouco tempo na tela.", "Conformidade. Mostre as quatro leituras. Toque na auditoria periódica de 02/11, desça até \"Itens a corrigir\" e toque no 4.3.1 (pragas): aparece o plano pronto com os artigos. Esse caminho não passa pela lista das 36 ações.", "Execução ao vivo. Toque no \"+\" da aba Hoje e em Auditoria periódica, que retoma a de 25/11. Mostre os tópicos curtos, o \"Ver descrição completa\" e o selo \"Inadequado na auditoria anterior\". Responda um item. Marque como \"Não se aplica\" um item que faça sentido (não a água). Não conclua.", "Estabelecimento. Mostre o cadastro com o horário e o item oculto, e toque em \"Voltar a exibir\". Assim o celular termina do jeito que começou."], "ponte": "Volte aos slides para concluir.", "alerta": "Plano B: um PDF já salvo e um vídeo curto da demonstração. Antes: Wi-Fi e dados desligados, bolha do Meet fora da tela, e NÃO rode o \"Apagar dados de teste\" (a demonstração usa o histórico que está no celular)."},
+ {"bloco": "Conclusão"},
+ {"n": 24, "t": "Conclusão", "d": 60, "tela": "Os três objetivos e o que cada um entregou.", "fala": "Voltando à pergunta do começo, como o pequeno negócio cumpre a norma no dia a dia. O trabalho entregou um protótipo que transforma a norma num checklist do tamanho do negócio, que funciona sem internet e que diz o que corrigir. Os três objetivos foram cumpridos. Mas é importante dizer o que isso é. É uma validação técnica, de que dá para construir. Ainda não é a prova de que o dono vai usar.", "ponte": "E isso leva às limitações."},
+ {"n": 25, "t": "Limitações e trabalhos futuros", "d": 60, "tela": "As limitações e os trabalhos futuros.", "fala": "A maior limitação é essa, não houve teste com estabelecimentos reais. Além disso, o app só foi testado em Android, a trava de horário confia no relógio do aparelho e a faixa da 275 é adaptada. Por isso o primeiro trabalho futuro é levar o app para alguns estabelecimentos pequenos e ver se ele é usado e se de fato custa menos que as alternativas. Depois disso vêm a versão iOS, a sincronização entre aparelhos e mais planos de ação prontos.", "ponte": "Essas foram as referências."},
+ {"n": 26, "t": "Referências (1/2)", "d": 8, "fala": "Não leia. Passe direto para o próximo slide.", "ponte": ""},
+ {"n": 27, "t": "Referências (2/2)", "d": 7, "fala": "Muito obrigado pela atenção. Agradeço também ao professor Alexandre pela orientação. Fico à disposição para as perguntas.", "ponte": ""}
+];
+
+const fmt = s => String(Math.floor(s/60)).padStart(2,'0') + ':' + String(Math.round(s%60)).padStart(2,'0');
+const dur = s => s >= 60 ? (Math.floor(s/60) + 'min' + (s%60 ? ' ' + (s%60) + 's' : '')) : s + 's';
+const lista = document.getElementById('lista');
+let acum = 0; const fins = [];
+B.forEach(it => {
+  if (it.bloco) { const h = document.createElement('div'); h.className = 'bloco'; h.textContent = it.bloco; lista.append(h); return; }
+  const ini = acum; acum += it.d; fins.push({n: it.n, ini, fim: acum});
+  const row = document.createElement('div'); row.className = 'slide';
+  const m = document.createElement('div'); m.className = 'marca';
+  const t = document.createElement('div'); t.className = 't'; t.textContent = fmt(acum);
+  const d = document.createElement('div'); d.className = 'd'; d.textContent = dur(it.d);
+  m.append(t, d);
+  const c = document.createElement('div'); c.className = 'card' + (it.demo ? ' demo' : ''); c.id = 's' + it.n;
+  const h3 = document.createElement('h3');
+  const n = document.createElement('span'); n.className = 'n'; n.textContent = 'Slide ' + it.n;
+  const tt = document.createElement('span'); tt.textContent = it.t;
+  h3.append(n, tt);
+  if (it.corte) { const k = document.createElement('span'); k.className = 'corte'; k.textContent = 'pode encurtar'; h3.append(k); }
+  c.append(h3);
+  if (it.tela) { const q = document.createElement('p'); q.className = 'tela'; const b = document.createElement('b'); b.textContent = 'Na tela: '; q.append(b, document.createTextNode(it.tela + (it.demo ? '' : ' Não leia, a banca já está vendo.'))); c.append(q); }
+  const f = document.createElement('p'); f.className = 'fala'; f.textContent = it.fala; c.append(f);
+  if (it.passos) { const ol = document.createElement('ol'); it.passos.forEach(p => { const li = document.createElement('li'); li.textContent = p; ol.append(li); }); c.append(ol); }
+  if (it.ponte) { const p = document.createElement('p'); p.className = 'ponte'; const b = document.createElement('b'); b.textContent = 'Passagem: '; p.append(b, document.createTextNode(it.ponte)); c.append(p); }
+  if (it.alerta) { const a = document.createElement('p'); a.className = 'alerta'; const b = document.createElement('b'); b.textContent = 'Atenção: '; a.append(b, document.createTextNode(it.alerta)); c.append(a); }
+  row.append(m, c); lista.append(row);
+});
+
+let t0 = null, gasto = 0, timer = null;
+const clock = document.getElementById('clock'), hint = document.getElementById('hint'), btn = document.getElementById('start');
+function tick(){
+  const s = gasto + (t0 ? (Date.now() - t0) / 1000 : 0);
+  clock.textContent = fmt(Math.floor(s));
+  const at = fins.find(x => s < x.fim) || fins[fins.length - 1];
+  document.querySelectorAll('.card.atual').forEach(e => e.classList.remove('atual'));
+  const el = document.getElementById('s' + at.n);
+  if (el) el.classList.add('atual');
+  hint.textContent = s >= acum ? 'Tempo planejado esgotado (' + fmt(acum) + ').' : 'Agora você deveria estar no slide ' + at.n + '.';
+}
+btn.onclick = () => {
+  if (t0) { gasto += (Date.now() - t0) / 1000; t0 = null; clearInterval(timer); btn.textContent = 'Continuar'; }
+  else { t0 = Date.now(); timer = setInterval(tick, 500); btn.textContent = 'Pausar'; tick(); }
+};
+document.getElementById('reset').onclick = () => {
+  t0 = null; gasto = 0; clearInterval(timer); btn.textContent = 'Iniciar ensaio';
+  clock.textContent = '00:00'; hint.textContent = 'O cronômetro destaca o slide em que você deveria estar.';
+  document.querySelectorAll('.card.atual').forEach(e => e.classList.remove('atual'));
+};
+</script>

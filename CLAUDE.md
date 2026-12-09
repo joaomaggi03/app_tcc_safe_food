@@ -36,6 +36,16 @@ O diferencial do app é um **checklist dinâmico** que:
   (itens, testes, datas de teste) devem ser conferidos no código.
 - **`docs/proposta/ALTERACOES_TEXTO_FINAL.md`** — o que precisava mudar no
   texto por causa do que foi construído. Parte já entrou no LaTeX.
+- **`docs/revisao/`** — a revisão do texto pelo ORIENTADOR (10/11/2026): o
+  PDF anotado (`texto-revisado-orientador-2026-11-10.pdf`) e a lista dos 82
+  apontamentos extraída dele (`APONTAMENTOS_ORIENTADOR.md`, IDs A01–A82),
+  com o recado geral: evitar frases ligadas por ":" e ";" no texto INTEIRO
+  ("cara de IA"), correções até o começo da semana de 17/11 (prazo das
+  bancas), e o aluno responde por todo código e texto gerado por IA — pode
+  ter que explicar trechos do código na banca. Depois de aplicar correções
+  do orientador, rode o agente **`revisor`** (`.claude/agents/revisor.md`,
+  somente leitura): ele compara o texto atual com o PDF anotado,
+  apontamento por apontamento.
 
 Sempre que uma tarefa envolver checklist, perfis, categorias ou periodicidade,
 consulte esses dois arquivos em vez de inventar estrutura nova.
