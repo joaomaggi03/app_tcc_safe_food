@@ -11,12 +11,12 @@
 
 \chapter{RESULTADOS}
 \label{chap:resultados}
-Neste capítulo são apresentados os resultados obtidos com o trabalho. A base de dados construída a partir da norma, o aplicativo em funcionamento, os testes realizados, o atendimento a cada requisito funcional e o cronograma realizado são descritos nas seções a seguir.
+Neste capítulo são apresentados os resultados obtidos com o trabalho. A base de dados construída a partir da norma, o aplicativo em funcionamento, os testes realizados e o atendimento a cada requisito funcional são descritos nas seções a seguir.
 
 \section{Base de dados da norma}
 As exigências da RDC nº 216/2004 foram transcritas em uma base de dados estruturada, mantida separada do código e carregada no banco de dados local na primeira abertura do aplicativo. O \autoref{qua:base-norma} resume essa base.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
     \caption{Base de dados construída a partir da RDC nº 216/2004.}\label{qua:base-norma}
@@ -48,7 +48,7 @@ As exigências da RDC nº 216/2004 foram transcritas em uma base de dados estrut
 
 O efeito do filtro por perfil (RF 03) aparece no tamanho do \textit{checklist} de cada tipo de estabelecimento, apresentado no \autoref{qua:itens-perfil}. Os perfis fixos recebem todos os itens estruturais, enquanto feirantes e ambulantes deixam de ser avaliados por exigências que só se aplicam a edificações, como as de piso, paredes e teto, ventilação, instalações sanitárias, controle químico de pragas por empresa especializada e reservatório de água.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
     \caption{Itens do \textit{checklist} por tipo de estabelecimento.}\label{qua:itens-perfil}
@@ -83,97 +83,97 @@ A aba Conformidade não mostra uma média geral, pois num mês há cerca de 26 r
 
 As figuras a seguir mostram as principais telas, capturadas no aparelho com dados de demonstração inseridos pelo autor, para uma lanchonete fictícia. A \autoref{fig:app-execucao} mostra o início da execução de uma auditoria periódica, onde cada item aparece resumido em tópicos, com o acesso à descrição completa da exigência, as quatro respostas padronizadas (RF 06) e o horário em que foi respondido. No topo ficam o progresso da inspeção e o bloco da norma, com a contagem de itens respondidos.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Execução de uma auditoria periódica, com o progresso e o primeiro item}
-    \capturaApp{app-execucao-a.jpg}{0.4}
+    \capturaApp{app-execucao-a.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-execucao}
 \end{figure}
 
 A \autoref{fig:app-execucao-b} mostra a continuação da mesma tela, com os itens seguintes do bloco. Cada item tem a resposta escolhida em destaque, e a cor diferencia o adequado do inadequado.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Execução de uma auditoria periódica, com os itens seguintes}
-    \capturaApp{app-execucao-b.jpg}{0.4}
+    \capturaApp{app-execucao-b.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-execucao-b}
 \end{figure}
 
 A \autoref{fig:app-hoje} mostra a aba Hoje depois de concluída a rotina diária. Nela vemos os prazos das outras trilhas (RF 05), a sequência de dias, o \textit{score} do dia e o item crítico inadequado. Quando há pendências, elas aparecem nesse mesmo cartão, fora do medidor, por não entrarem no \textit{score}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Aba Hoje com a rotina diária concluída}
-    \capturaApp{app-hoje.jpg}{0.4}
+    \capturaApp{app-hoje.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-hoje}
 \end{figure}
 
 A tela de resultado (RF 04) é mostrada a seguir para a rotina diária do dia anterior, que teve mais itens inadequados. A tela é uma só, e foi dividida em três figuras para manter a mesma largura das anteriores. A \autoref{fig:app-resultado-a} mostra o início da tela. Nela constam o \textit{score} do dia no medidor, a contagem de itens adequados e inadequados e o aviso dos itens críticos inadequados, que devem ser tratados antes dos demais.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Resultado de uma rotina diária, com o \textit{score} e os itens críticos}
-    \capturaApp{app-resultado-a.jpg}{0.4}
+    \capturaApp{app-resultado-a.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-resultado-a}
 \end{figure}
 
 A \autoref{fig:app-resultado-b} mostra a lista de itens a corrigir. Cada item traz o código da norma, a marca de crítico quando for o caso e o prazo da ação corretiva gerada pelo aplicativo. Os itens críticos têm prazo no próprio dia, e os demais, em sete dias.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Resultado de uma rotina diária, com os itens a corrigir}
-    \capturaApp{app-resultado-b.jpg}{0.4}
+    \capturaApp{app-resultado-b.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-resultado-b}
 \end{figure}
 
 A \autoref{fig:app-resultado-c} mostra o fim da tela. Nela aparecem a cobertura, que indica quantos itens respondidos entraram no \textit{score}, as pendências do dia por etapa e o \textit{score} por categoria da norma, ordenado da pior para a melhor.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Resultado de uma rotina diária, com a cobertura, as pendências e o \textit{score} por categoria}
-    \capturaApp{app-resultado-c.jpg}{0.4}
+    \capturaApp{app-resultado-c.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-resultado-c}
 \end{figure}
 
 A \autoref{fig:app-plano} mostra o plano de ação (RF 07) gerado ao concluir a auditoria periódica. Nela, o item de controle de vetores e pragas recebeu o plano pronto, com os oito passos e o artigo de cada um, e o prazo sugerido de sete dias, por não ser crítico.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Plano de ação corretiva, com o plano pronto do item 4.3.1}
-    \capturaApp{app-plano-acao-a.jpg}{0.4}
+    \capturaApp{app-plano-acao-a.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-plano}
 \end{figure}
 
 A \autoref{fig:app-plano-b} mostra os demais itens do mesmo plano. Eles receberam a descrição gerada, que indica o item da norma a ser atendido, também com o prazo de sete dias.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Plano de ação corretiva, com os demais itens}
-    \capturaApp{app-plano-acao-b.jpg}{0.4}
+    \capturaApp{app-plano-acao-b.jpg}{0.62}
     \fonte{Do autor (2026).}
     \label{fig:app-plano-b}
 \end{figure}
 
 A \autoref{fig:app-pdf} mostra a primeira página do relatório em PDF (RF 08) de uma auditoria periódica, com a identificação, o \textit{score}, o atendimento dos itens com a faixa adaptada da RDC nº 275/2002, o \textit{score} por categoria e o início da lista de itens inadequados com as respectivas ações.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Primeira página do relatório em PDF de uma auditoria periódica}
-    \setlength{\fboxsep}{0pt}\fbox{\capturaApp{app-relatorio-pdf.jpg}{0.75}}
+    \setlength{\fboxsep}{0pt}\fbox{\capturaApp{app-relatorio-pdf.jpg}{1}}
     \fonte{Do autor (2026).}
     \label{fig:app-pdf}
 \end{figure}
 
 No mesmo relatório, o item de controle de vetores e pragas, marcado como inadequado, recebeu o plano de ação pronto descrito no \autoref{chap:proposta}, com os oito passos e o artigo da norma de cada um (\autoref{fig:app-plano-pronto}).
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Plano de ação pronto do item 4.3.1 no relatório em PDF}
     \setlength{\fboxsep}{0pt}\fbox{\capturaApp{app-plano-pronto-pdf.jpg}{0.99}}
@@ -206,9 +206,9 @@ A versão final do aplicativo, instalada a partir do pacote de distribuição e 
 
 \needspace{22\baselineskip}
 \section{Atendimento aos requisitos}
-O \autoref{qua:atendimento} relaciona cada requisito funcional da proposta ao que foi implementado.
+O \autoref{qua:atendimento} relaciona cada requisito funcional ao que foi implementado.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
     \caption{Atendimento aos requisitos funcionais.}\label{qua:atendimento}
@@ -240,62 +240,3 @@ O \autoref{qua:atendimento} relaciona cada requisito funcional da proposta ao qu
     Fonte: Do autor (2026).
 \end{quadro}
 
-\needspace{22\baselineskip}
-\section{Cronograma realizado}
-\label{sec:cronograma}
-No \autoref{tab:cronograma} é apresentado o cronograma de execução deste trabalho no ano de 2026. As atividades de desenvolvimento estão listadas na ordem em que foram realizadas.
-\begin{quadro}[H]
-\centering
-\caption{Quadro do Cronograma}
-\label{tab:cronograma}
-\resizebox{\textwidth}{!}{
-\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|}
-\hline
- & \multicolumn{10}{c|}{\textbf{2026}} \\
-\cline{2-11}
-\textbf{Atividades} & \textbf{Mar} & \textbf{Abr} & \textbf{Mai} & \textbf{Jun} & \textbf{Jul} & \textbf{Ago} & \textbf{Set} & \textbf{Out} & \textbf{Nov} & \textbf{Dez} \\
-\hline
-Levantamento dos Trabalhos Relacionados & x & x & x & & & & & & & \\
-\hline
-Levantamento dos Objetivos & & x & x & & & & & & & \\
-\hline
-Determinação das Tecnologias Utilizadas & & x & x & & & & & & & \\
-\hline
-Defesa da Proposta de projeto & & & & x & & & & & & \\
-\hline
-Submissão do Documento da Versão Final da Proposta & & & & x & & & & & & \\
-\hline
-Configuração do perfil de negócio (RF 02) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-\textit{Checklist} dinâmico (RF 03) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Avaliação de conformidade sanitária (RF 06) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Filtragem de itens não aplicáveis (RF 09) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-\textit{Score} sanitário (RF 04) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Notificação de periodicidade de inspeção (RF 05) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Geração do plano de ação (RF 07) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Cadastro e autenticação de usuário (RF 01) &  &  &  &  &  &  & x &  &  &  \\
-\hline
-Funcionalidades solicitadas pelo orientador &  &  &  &  &  &  &  & x &  &  \\
-\hline
-Exportação de relatórios (RF 08) &  &  &  &  &  &  &  & x &  &  \\
-\hline
-Testes e Ajustes finais &  &  &  &  &  &  &  & x & x &  \\
-\hline
-Entrega do Arquivo para Defesa Final & & & & & & & & & x & \\
-\hline
-Defesa Final do TCC & & & & & & & & & x & \\
-\hline
-Realização de Correções & & & & & & & & & & x \\
-\hline
-Submissão do Documento Final do TCC & & & & & & & & & & x \\
-\hline
-\end{tabular}
-}
-\fonte{Do autor (2026).}
-\end{quadro}

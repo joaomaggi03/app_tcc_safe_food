@@ -34,8 +34,7 @@ No contexto deste trabalho, tal aplicação representa o estado da arte no monit
 
 Grandes corporações e cozinhas industriais conseguem arcar com esse nível de automação. Proprietários de \textit{food trucks}\footnote{\textit{Food truck}, em inglês ``caminhão de comida'', é um veículo automotor e itinerante adaptado para preparar e vender alimentos na rua, modalidade de comida de rua difundida a partir dos Estados Unidos \cite{Perini2016}.}, feirantes e lanchonetes de pequeno porte precisam de alternativas de baixo custo. É a esse público que o aplicativo deste trabalho se destina. Na \autoref{fig:tracqfood} pode-se observar a tela inicial da aplicação, numa conta de avaliação gratuita. ``Chá de Capim Cidreira'' é o nome do estabelecimento de demonstração cadastrado nessa conta, e não uma função do sistema. A interface do TraqFood está em português de Portugal, o que explica termos como ``Controlo à receção'', que no Brasil corresponde a ``controle no recebimento''.
 
-% Alterado de [htbp] para [H]
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Tela inicial do TraqFood, com um estabelecimento de demonstração}
     \includegraphics[width=0.9\textwidth]{./dados/figuras/tracfood.jpg}
@@ -50,8 +49,7 @@ No que diz respeito às funcionalidades e tecnologias empregadas, a solução an
 
 No contexto deste trabalho, o sucesso comercial dessa aplicação indica que há demanda por substituir as pranchetas de papel por aplicativos móveis nas inspeções. O sistema, contudo, atende a um segmento de mercado distinto daquele proposto por este projeto. A principal barreira para o público-alvo aqui delimitado reside no fato de o aplicativo avaliado ser uma plataforma de escopo genérico e corporativo. A ferramenta permite que a empresa contratante crie e configure os próprios questionários \cite{SiteChecklist}. Na avaliação deste trabalho, isso exige maturidade técnica e gerencial para desenhar os questionários e estipular as regras de conformidade sanitária, o que o pequeno empreendedor nem sempre tem. A \autoref{fig:checklistfacil} mostra a tela inicial do sistema.
 
-% Alterado de [htbp] para [H]
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Tela inicial Checklist Fácil} 
     \includegraphics[width=1\linewidth]{dados/figuras/checklistFacil.jpg}
@@ -61,8 +59,7 @@ No contexto deste trabalho, o sucesso comercial dessa aplicação indica que há
 
 Na \autoref{fig:checklistfacil2} é possível ver a tela das principais funcionalidades da aplicação.
 
-% Alterado de [htbp] para [H]
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Principais funcionalidades do Checklist Fácil} 
     \includegraphics[width=1\linewidth]{dados/figuras/checklistfacil2.jpg}
@@ -79,8 +76,7 @@ Apesar disso, a ferramenta apresenta limitações para o cenário nacional. Econ
 O FoodDocs não oferece validação nativa para a legislação brasileira, fundamentando-se em padrões globais como a ISO (\textit{International Organization for Standardization}, Organização Internacional para Padronização) 22000 e diretrizes da 
 Administração de Alimentos e Medicamentos (FDA -- \textit{Food and Drug Administration})\footnote{\textit{Food and Drug Administration} (FDA) é o órgão governamental dos EUA que faz o controle dos alimentos (tanto humano como animal), suplementos alimentares, medicamentos (humano e animal), cosméticos, equipamentos médicos, materiais biológicos e produtos derivados do sangue humano \cite{SiglarioFDA}. }. Na avaliação deste trabalho, a conformidade com as normas da ANVISA exigiria customização manual e técnica por parte do usuário, o que transfere ao cliente a responsabilidade pela adequação legal. A \autoref{fig:fooddocs} mostra a tela inicial do sistema.
 
-% Alterado de [htbp] para [H]
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Tela principal FoodDocs}
     \includegraphics[width=1\linewidth]{foodocs.jpg} 
@@ -90,8 +86,7 @@ Administração de Alimentos e Medicamentos (FDA -- \textit{Food and Drug Admini
 
 Na \autoref{fig:fooddocs2} é possível ver a tela de criação de tarefas.
 
-% Alterado de [htbp] para [H]
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \caption{Tela de \textit{Tasks} FoodDocs}
     \includegraphics[width=1\linewidth]{FoodDocs2.jpg} 
@@ -102,8 +97,7 @@ Na \autoref{fig:fooddocs2} é possível ver a tela de criação de tarefas.
 \subsection{Análise Comparativa}
 Ao analisar as soluções apresentadas, é possível identificar os diferentes escopos e propostas de valor de cada ferramenta. O \autoref{tab:comparativo_apps} sumariza as principais funcionalidades presentes no aplicativo desenvolvido neste trabalho em contraste com as aplicações semelhantes do mercado.
 
-% Alterado para [H] para manter o padrão das suas figuras
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \centering
     \caption{Comparativo de Funcionalidades e Características}
     \vspace{0.2cm}
@@ -156,7 +150,7 @@ O React Native foi escolhido pela sua ampla adoção no desenvolvimento para dis
 \subsection{Supabase}
 Para o gerenciamento do \textit{back-end} da aplicação foi utilizada a plataforma Supabase, que oferece serviços integrados de autenticação, armazenamento de arquivos e banco de dados relacional baseado em PostgreSQL \cite{SiteSupabase}.
 
-O aplicativo utilizou dois desses serviços, a autenticação, para a conta do usuário, e o banco de dados PostgreSQL, que recebe uma cópia de segurança (\textit{backup}) dos dados do aparelho. O acesso a cada registro é restrito ao dono da conta por políticas de segurança em nível de linha (\textit{Row Level Security}). O \textit{backup} é de mão única. O aparelho envia o que foi alterado, e a nuvem permite restaurar os dados em um novo aparelho. Usar um serviço pronto para a autenticação e o banco remoto permitiu concentrar o desenvolvimento nas funcionalidades ligadas à RDC nº 216/2004.
+O aplicativo utilizou dois desses serviços, a autenticação, para a conta do usuário, e o banco de dados PostgreSQL, que recebe uma cópia de segurança (\textit{backup}) dos dados do aparelho. O acesso a cada registro é restrito ao dono da conta por políticas de segurança em nível de linha (\textit{Row Level Security}), detalhadas na \autoref{sec:seguranca}. O \textit{backup} é de mão única. O aparelho envia o que foi alterado, e a nuvem permite restaurar os dados em um novo aparelho. Usar um serviço pronto para a autenticação e o banco remoto permitiu concentrar o desenvolvimento nas funcionalidades ligadas à RDC nº 216/2004.
 
 O serviço de armazenamento de arquivos não foi utilizado, pois o relatório em PDF (\textit{Portable Document Format}, Formato de Documento Portátil) é gerado e compartilhado no próprio aparelho, sem depender de internet. A sincronização em duas vias, que combinaria dados alterados em mais de um aparelho, ficou como trabalho futuro.
 
@@ -177,7 +171,7 @@ Para realizar o controle de versionamento do projeto, foi utilizado o sistema Gi
 Além disso, foi utilizada a plataforma GitHub para o armazenamento remoto do repositório do projeto, permitindo maior organização do desenvolvimento, controle das modificações realizadas e \textit{backup} do código da aplicação \cite{SiteGitHub}.
 
 \subsection{Expo Go e EAS Build}
-A proposta do trabalho previa o Figma para os protótipos de tela e o emulador do Android Studio para os testes. Na execução, os protótipos foram feitos em HTML (\textit{HyperText Markup Language}, Linguagem de Marcação de Hipertexto), durante o redesenho da navegação descrito na \autoref{sec:metodologia}, e não antes da implementação, e os testes foram feitos em aparelho Android físico, que reproduz as condições reais de uso, como notificações e funcionamento sem internet. Durante o desenvolvimento, o aplicativo foi executado pelo Expo Go e por versões de desenvolvimento, que recebem o código novo a cada alteração. As funcionalidades que dependem de módulos nativos, como a geração do PDF, exigiram versões compiladas pelo EAS Build, o serviço de compilação em nuvem do EAS (\textit{Expo Application Services}, Serviços de Aplicação do Expo), que também gerou o instalador APK (\textit{Android Package}, pacote de instalação do Android) usado nos testes finais, que executam sem o computador \cite{SiteEASBuild}.
+Os protótipos de tela foram feitos em HTML (\textit{HyperText Markup Language}, Linguagem de Marcação de Hipertexto), durante o redesenho da navegação descrito na \autoref{sec:metodologia}. Os testes foram feitos em aparelho Android físico, que reproduz as condições reais de uso, como notificações e funcionamento sem internet. Durante o desenvolvimento, o aplicativo foi executado pelo Expo Go e por versões de desenvolvimento, que recebem o código novo a cada alteração. As funcionalidades que dependem de módulos nativos, como a geração do PDF, exigiram versões compiladas pelo EAS Build, o serviço de compilação em nuvem do EAS (\textit{Expo Application Services}, Serviços de Aplicação do Expo), que também gerou o instalador APK (\textit{Android Package}, pacote de instalação do Android) usado nos testes finais, que executam sem o computador \cite{SiteEASBuild}.
 
 \subsection{Claude Code}
 Como ferramenta de apoio foi utilizado o Claude Code, assistente de programação baseado em Inteligência Artificial, da Anthropic \cite{SiteClaudeCode}. Ele foi usado como auxílio na escrita e na revisão de código, de testes e de textos. As decisões de projeto e as regras de negócio, a validação do aplicativo no aparelho e a revisão final do conteúdo foram feitas pelo autor.
@@ -186,29 +180,55 @@ Como ferramenta de apoio foi utilizado o Claude Code, assistente de programaçã
 \label{sec:metodologia}
 O desenvolvimento foi inspirado no Scrum Solo, adaptação do \textit{framework} Scrum para o desenvolvimento individual \cite{ArtigoScrumSolo2016}. Dele foram aproveitados o desenvolvimento incremental em ciclos curtos, com uma entrega testável ao fim de cada ciclo, e a lista priorizada do que fazer, que neste trabalho foi o plano de implementação dividido em fases. Os demais artefatos do Scrum, como reuniões formais de planejamento e retrospectiva, não foram adotados, por se tratar de um único desenvolvedor. As reuniões com o orientador funcionaram como revisão das entregas e foram a origem de novos requisitos.
 
-O trabalho começou pelo estudo da RDC nº 216/2004 e pela sua estruturação em dados. Cada exigência virou um item de verificação, com a seção da norma, a trilha de periodicidade, a indicação de item crítico e os tipos de estabelecimento a que se aplica. Em seguida, a implementação foi dividida em fases, cada uma com um objetivo e um critério de conclusão. As fases foram as seguintes.
-\begin{itemize}
-    \item Banco de dados local e carga dos itens da norma.
-    \item Perfil do estabelecimento e \textit{checklist} filtrado.
-    \item Execução da inspeção.
-    \item Cálculo do \textit{score}.
-    \item Periodicidade com alertas.
-    \item Plano de ação.
-    \item Autenticação com \textit{backup}.
-    \item Exportação do relatório.
-\end{itemize}
+O trabalho começou pelo estudo da RDC nº 216/2004 e pela sua estruturação em dados. Cada exigência virou um item de verificação, com a seção da norma, a trilha de periodicidade, a indicação de item crítico e os tipos de estabelecimento a que se aplica. Em seguida, a implementação foi dividida em fases. Cada fase tinha um objetivo, ligado a um ou mais requisitos funcionais, e um critério de conclusão verificável no aparelho. A fase só era dada como concluída quando o critério era cumprido, e só então a fase seguinte começava. O \autoref{qua:fases} apresenta as fases na ordem em que foram realizadas.
 
-Cada fase seguiu o mesmo ciclo, com implementação, teste no aparelho e registro da versão no Git. Os testes automatizados das regras de negócio foram incorporados na segunda semana de desenvolvimento, cobrindo também as fases já concluídas. A partir daí, cada entrega só era registrada com todos os testes passando. No fim de setembro, o ciclo ganhou mais uma etapa. Antes do registro, cada entrega passou a ser conferida contra os requisitos da proposta. A exceção ao teste no aparelho antes do registro foi a exportação do relatório em PDF, que depende de um módulo nativo e só pôde ser testada depois que uma nova versão do aplicativo foi compilada.
+\begin{quadro}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Fases do desenvolvimento, com objetivo e critério de conclusão.}\label{qua:fases}
+    \begin{tabular}{|p{3.4cm}|p{4.6cm}|p{\dimexpr\textwidth-8cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+        \hline
+        \textbf{Fase} & \textbf{Objetivo} & \textbf{Critério de conclusão} \\
+        \hline
+        Banco de dados e carga da norma & Criar o banco local e carregar nele os itens da RDC nº 216/2004. & O aplicativo abre sem internet e o banco contém os 89 itens, as 12 seções e as regras de aplicabilidade. \\
+        \hline
+        Perfil e \textit{checklist} filtrado (RF 02 e RF 03) & Cadastrar o estabelecimento e montar o \textit{checklist} do seu tipo. & Perfis diferentes, como restaurante e \textit{food truck}, recebem listas diferentes, sem os itens que não se aplicam. \\
+        \hline
+        Execução da inspeção (RF 06 e RF 09) & Responder cada item com as quatro opções padronizadas. & Uma inspeção inteira é preenchida e retomada depois de fechar o aplicativo, e o item marcado como ``Não se Aplica'' some das inspeções seguintes. \\
+        \hline
+        Cálculo do \textit{score} (RF 04) & Calcular a pontuação de cada inspeção. & Ao concluir a inspeção, o \textit{score} aparece e é o mesmo a cada nova leitura das mesmas respostas. \\
+        \hline
+        Periodicidade e alertas (RF 05) & Controlar o vencimento das três trilhas e avisar o usuário. & Cada trilha mostra se está em dia, perto de vencer ou vencida, e o alerta local é recebido no aparelho. \\
+        \hline
+        Plano de ação (RF 07) & Gerar ações corretivas para os itens inadequados. & Ao concluir a inspeção, cada item inadequado tem uma ação com descrição e prazo, que o usuário pode editar e concluir. \\
+        \hline
+        Autenticação e \textit{backup} (RF 01) & Permitir conta opcional e cópia dos dados na nuvem. & Com conta, os dados sobem ao servidor e são restaurados num aparelho limpo. Sem internet, o aplicativo continua funcionando por inteiro. \\
+        \hline
+        Funcionalidades pedidas pelo orientador & Horário de funcionamento, pendências, alertas por etapa e plano de ação pronto. & Cada etapa da rotina diária aceita resposta só na sua janela de horário, e o item sem resposta aparece como pendência. \\
+        \hline
+        Exportação do relatório (RF 08) & Gerar o relatório da inspeção em PDF. & O PDF é gerado no aparelho, sem internet, e compartilhado por aplicativo de mensagens ou e-mail. \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    Fonte: Do autor (2026).
+\end{quadro}
+
+Cada fase seguiu o mesmo ciclo, com implementação, teste no aparelho e registro da versão no Git. Os testes automatizados das regras de negócio foram incorporados na segunda semana de desenvolvimento, cobrindo também as fases já concluídas. A partir daí, cada entrega só era registrada com todos os testes passando e depois de conferida contra os requisitos funcionais. A exceção ao teste no aparelho antes do registro foi a exportação do relatório em PDF, que depende de um módulo nativo e só pôde ser testada depois que uma nova versão do aplicativo foi compilada.
 
 Os ciclos curtos permitiram ajustar o projeto durante a execução. A navegação, por exemplo, foi redesenhada depois da primeira versão. As telas foram prototipadas em HTML, comparadas com o fluxo anterior e reimplementadas em três abas. Da mesma forma, as quatro funcionalidades solicitadas pelo orientador em outubro (horário de funcionamento, pendências, alertas por etapa e plano de ação pronto) entraram como fases próprias, antes da exportação do relatório, para que o PDF já as incluísse.
 
 \section{Arquitetura do aplicativo}
-A arquitetura do aplicativo foi pensada para que todo o núcleo funcione no aparelho, sem internet. A \autoref{fig:arquitetura} mostra os seus componentes.
+A arquitetura do aplicativo foi pensada para que todo o núcleo funcione no aparelho, sem internet. A \autoref{fig:arquitetura} representa essa arquitetura num diagrama de implantação da UML (\textit{Unified Modeling Language}, Linguagem de Modelagem Unificada). O nó \guillemotleft device\guillemotright\ é o aparelho do usuário, onde ficam os componentes do aplicativo e o banco de dados local. O nó \guillemotleft node\guillemotright\ é o servidor Supabase, opcional. As setas contínuas indicam dependência entre componentes dentro do aparelho, e a seta tracejada indica a comunicação pela internet, que só existe quando o usuário tem conta e há conexão.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \caption{Arquitetura do aplicativo}
-    \includegraphics[width=\textwidth]{dados/figuras/arquitetura.jpg}
+    \caption{Arquitetura do aplicativo, em diagrama de implantação da UML}
+    % Exportar a página "Arquitetura" de docs/diagramas/safefood-diagramas.drawio
+    % como dados/figuras/arquitetura-uml.png. Enquanto não existir, usa a figura antiga.
+    \IfFileExists{dados/figuras/arquitetura-uml.png}%
+      {\includegraphics[width=\textwidth]{dados/figuras/arquitetura-uml.png}}%
+      {\includegraphics[width=\textwidth]{dados/figuras/arquitetura.jpg}}
     \fonte{Do autor (2026).}
     \label{fig:arquitetura}
 \end{figure}
@@ -217,7 +237,7 @@ As telas não contêm regras de negócio. Elas leem e gravam dados por meio de u
 
 O banco de dados local tem doze tabelas, resumidas no \autoref{qua:modelo-dados}. As tabelas do catálogo são reescritas pela carga inicial sempre que a base da norma muda. As do estabelecimento guardam o que o usuário registra e não são tocadas por essa carga.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
     \caption{Tabelas do banco de dados local.}\label{qua:modelo-dados}
@@ -264,12 +284,94 @@ Três decisões orientaram o modelo de dados.
 
 O esquema do banco é versionado. Cada mudança de estrutura entrou como uma migração numerada, aplicada uma única vez na abertura do aplicativo. Ao final do desenvolvimento eram 13 versões. Um aparelho com uma versão antiga do aplicativo é atualizado sem perder os dados já registrados.
 
+\section{Segurança da informação}
+\label{sec:seguranca}
+O aplicativo guarda dois tipos de dado. O primeiro é o registro sanitário do estabelecimento, com inspeções, respostas e ações corretivas. O segundo são os poucos dados pessoais, que se resumem ao nome do responsável, opcional no cadastro, e, para quem cria conta, ao endereço de e-mail. Mesmo poucos, esses dados estão sujeitos à Lei Geral de Proteção de Dados Pessoais (LGPD), que exige que o tratamento se limite ao mínimo necessário para a sua finalidade e que o controlador adote medidas de segurança para protegê-los \cite{LGPD2018}. Esta seção descreve as medidas adotadas, os riscos que permanecem e as melhorias previstas.
+
+\subsection{Medidas adotadas}
+A principal medida é arquitetural. Sem conta, nenhum dado sai do aparelho, pois todo o núcleo funciona sobre o banco local e o aplicativo não envia dados a serviços de análise ou de publicidade. O cadastro pede apenas o necessário para montar o \textit{checklist}, que são o nome e o tipo do estabelecimento, e os demais campos são opcionais.
+
+Com conta, as medidas são as seguintes.
+\begin{itemize}
+    \item \textbf{Autenticação delegada.} O cadastro e o \textit{login} por e-mail e senha são feitos pelo serviço de autenticação do Supabase. O aplicativo não guarda a senha, e o serviço devolve um \textit{token} de acesso com prazo de validade, renovado automaticamente \cite{SiteSupabase}.
+    \item \textbf{Comunicação cifrada.} Toda a comunicação com o servidor usa HTTPS (\textit{Hypertext Transfer Protocol Secure}), que cifra os dados em trânsito.
+    \item \textbf{Controle de acesso no banco remoto.} As cinco tabelas que recebem o \textit{backup} têm políticas de segurança em nível de linha (\textit{Row Level Security}). Cada linha guarda o identificador do dono, e o banco só permite ler ou gravar a linha cujo dono é o usuário autenticado. A chave pública que vai dentro do aplicativo, portanto, não dá acesso aos dados de outros usuários.
+    \item \textbf{Um aparelho, uma conta.} O dono do \textit{backup} fica registrado no aparelho. Se outra conta entra no mesmo aparelho, o envio é bloqueado com um aviso, e os dados de um estabelecimento não são misturados aos de outra conta.
+    \item \textbf{Chaves fora do repositório.} O endereço do servidor e a chave pública ficam num arquivo de configuração local, excluído do controle de versão, e são informados ao serviço de compilação como variáveis de ambiente.
+    \item \textbf{Sem dados em \textit{log}.} O código do aplicativo não registra dados do usuário em \textit{logs}.
+\end{itemize}
+
+\subsection{Riscos que permanecem}
+A análise do código mostrou pontos que esta versão não protege. Eles são registrados aqui por transparência e servem de base para as melhorias.
+\begin{itemize}
+    \item O banco de dados local não é criptografado. Quem tiver acesso ao aparelho desbloqueado, ou a uma cópia dos seus arquivos, consegue ler as inspeções.
+    \item A sessão da conta, com o \textit{token} de acesso, fica guardada no armazenamento local do próprio SQLite, e não no armazenamento seguro do sistema operacional.
+    \item O aplicativo não desliga a cópia de segurança automática do Android, que por padrão pode incluir o banco local no \textit{backup} da conta Google do usuário.
+    \item Não há, dentro do aplicativo, uma função para o usuário excluir a sua conta e os dados enviados à nuvem. Hoje a exclusão depende de pedido ao administrador do servidor.
+    \item As notificações mostram o nome da trilha e o progresso da inspeção na tela de bloqueio, o que é pouco sensível, mas fica visível sem desbloquear o aparelho.
+\end{itemize}
+
+\subsection{Melhorias previstas}
+O \autoref{qua:seguranca-futura} reúne as melhorias de segurança previstas para versões futuras. As primeiras tratam dos riscos listados acima, e as demais ampliam a autenticação.
+
+\begin{quadro}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Melhorias de segurança previstas para versões futuras.}\label{qua:seguranca-futura}
+    \begin{tabular}{|p{5.4cm}|p{\dimexpr\textwidth-5.4cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+        \hline
+        \textbf{Recurso} & \textbf{Finalidade} \\
+        \hline
+        Armazenamento seguro (expo-secure-store) & Guardar o \textit{token} de sessão no cofre de chaves do sistema operacional. \\
+        \hline
+        Banco local criptografado (SQLCipher) & Impedir a leitura do banco a partir de uma cópia dos arquivos do aparelho. \\
+        \hline
+        Controle da cópia automática do Android & Excluir o banco local do \textit{backup} automático do sistema ou cifrá-lo antes. \\
+        \hline
+        Exclusão de conta e de dados & Permitir que o próprio usuário apague a conta e os dados na nuvem, como prevê a LGPD. \\
+        \hline
+        Política de retenção & Definir por quanto tempo os registros ficam guardados, respeitando o mínimo de 30 dias exigido pela RDC nº 216/2004 para os registros. \\
+        \hline
+        Limpeza ao sair da conta & Apagar os dados temporários da sessão no aparelho ao sair. \\
+        \hline
+        Notificações discretas & Ocultar o conteúdo das notificações na tela de bloqueio. \\
+        \hline
+        Autenticação multifator (MFA) & Exigir uma segunda etapa de autenticação, além da senha. \\
+        \hline
+        Provedores externos (OAuth 2.0) & Permitir o \textit{login} por contas de provedores externos. \\
+        \hline
+        Expiração de sessão por inatividade & Reduzir o tempo de exposição de uma sessão comprometida. \\
+        \hline
+        Recuperação segura de senha & Permitir que o usuário recupere o acesso sem expor a conta. \\
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    Fonte: Do autor (2026).
+\end{quadro}
+
+\section{Usabilidade e acessibilidade}
+\label{sec:usabilidade}
+O público do aplicativo é o dono ou o funcionário de um pequeno estabelecimento, que responde as verificações durante o expediente, muitas vezes com pressa e sem formação técnica em vigilância sanitária. As decisões de interface partiram desse cenário.
+\begin{itemize}
+    \item \textbf{Linguagem simples.} Cada item aparece resumido em até três frases curtas, e a descrição completa, também em linguagem simples, fica a um toque. O número do item da norma acompanha o texto, para consulta ao documento oficial.
+    \item \textbf{Menos toques para a tarefa mais frequente.} A rotina diária, feita várias vezes por dia, é a própria aba inicial. A auditoria periódica, feita uma vez por mês, fica num nível abaixo.
+    \item \textbf{Rotina guiada.} No modo Rotina, os itens diários são reagrupados em 11 verificações (12 nos perfis móveis), redigidas como perguntas que se respondem de uma vez. O modo Completo, item a item, continua disponível.
+    \item \textbf{Ordem do expediente.} Os itens diários aparecem divididos em antes de abrir, durante o serviço e no fechamento, na ordem em que o trabalho acontece.
+    \item \textbf{Progresso visível e retomada.} Cada resposta é gravada no momento do toque. O usuário pode sair no meio da inspeção e voltar depois, e uma notificação mostra quantos itens já foram respondidos.
+    \item \textbf{Prevenção de erros.} As ações difíceis de desfazer, como concluir a inspeção, pedem confirmação, e a resposta ``Não se Aplica'' pode ser revertida pela lista de itens ocultos.
+\end{itemize}
+
+Para a acessibilidade, os botões e controles das telas declaram ao leitor de tela do sistema (TalkBack, no Android) o seu papel, como botão ou opção, e o seu estado, como selecionado ou desabilitado. Os controles que mostram apenas um ícone ou uma letra têm um rótulo próprio. Os dias da semana do cadastro, por exemplo, aparecem como ``S'' e ``T'' na tela, mas são lidos como ``segunda-feira'' e ``terça-feira''. O medidor de \textit{score}, que é um desenho, é lido como ``Conformidade: 63 por cento'', ou como ``nenhum item avaliado'' quando não há \textit{score}. A cor nunca é a única forma de informação. A resposta escolhida, a faixa do \textit{score} e a situação dos prazos aparecem também em texto. O tamanho da fonte acompanha a configuração de tamanho de texto do aparelho.
+
+A avaliação de usabilidade e acessibilidade foi feita apenas pelo autor, durante o desenvolvimento. Não houve teste com usuários do público-alvo nem com pessoas que usam leitor de tela, e o aplicativo oferece apenas o tema claro. Esses testes fazem parte do trabalho futuro descrito no \autoref{chap:conclusao}.
+
 \section{Análise e Desenvolvimento}
 Nesta seção são analisadas as funcionalidades implementadas na aplicação.
 \subsection{Funcionalidades}
-As funcionalidades implementadas estão descritas no \autoref{qua:tabela-funcionalidades}. Todos os requisitos previstos na proposta do trabalho foram implementados. As adaptações em relação ao texto original são explicadas na sequência.
+Os requisitos funcionais do aplicativo estão descritos no \autoref{qua:tabela-funcionalidades}, e todos foram implementados.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
     \caption{Requisitos funcionais.}\label{qua:tabela-funcionalidades}
@@ -302,12 +404,56 @@ As funcionalidades implementadas estão descritas no \autoref{qua:tabela-funcion
     Fonte: Do autor (2026).
 \end{quadro}
 
-Em relação à proposta, dois requisitos foram adaptados. No RF 01, a proposta previa o cadastro ``para que ele possa acessar o aplicativo''. Na implementação, a conta tornou-se opcional, pois um aplicativo que exige conta não abre sem internet no primeiro acesso, o que contraria o funcionamento off-line necessário a feirantes e ambulantes. Além disso, os dados pertencem ao estabelecimento, e não a uma conta. Assim, o aplicativo funciona por inteiro sem conta, e a conta serve apenas para o \textit{backup}.
+Os requisitos não funcionais, que descrevem as qualidades que o aplicativo deve ter, e não o que ele faz, estão no \autoref{qua:rnf}. Cada um indica como foi verificado.
 
-No RF 05, a proposta mencionava uma periodicidade ``configurada para o perfil''. Na implementação, as verificações foram organizadas em três trilhas, a diária, a periódica (auditoria estrutural, com os 55 itens de verificação periódica e intervalo configurável pelo estabelecimento) e a semestral (180 dias). As únicas frequências de verificação fixadas pela norma são as da trilha semestral, que são a higienização do reservatório de água, em intervalo máximo de seis meses (item 4.4.4), e o laudo semestral de potabilidade quando se usa fonte alternativa de água (item 4.4.1) \cite{RDC216_2004}. As demais frequências são decisão do aplicativo. A trilha periódica parte de 30 dias, valor sugerido para todos os perfis e ajustável no cadastro. Os dias da semana em que o estabelecimento não abre também são cadastrados, e o vencimento que cai num desses dias é transferido para o próximo dia de funcionamento.
-Os alertas são notificações locais, que funcionam sem internet. Eles são emitidos no dia do vencimento da rotina diária e com 7 e 30 dias de antecedência, respectivamente, para a auditoria periódica e para a trilha semestral.
+\begin{quadro}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Requisitos não funcionais.}\label{qua:rnf}
+    \begin{tabular}{|p{1.6cm}|p{3.2cm}|p{5.2cm}|p{\dimexpr\textwidth-10cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+        \hline
+        \textbf{Identificador} & \textbf{Requisito} & \textbf{Descrição} & \textbf{Verificação} \\
+        \hline
+        RNF 01 & Funcionamento \textit{off-line} & Todas as funcionalidades, exceto a conta e o \textit{backup}, devem funcionar sem internet, inclusive no primeiro acesso. & Uso em modo avião no aparelho. \\
+        \hline
+        RNF 02 & Plataforma & O aplicativo deve rodar em aparelhos Android, a partir de uma base de código que permita gerar a versão para iOS. & Testes em aparelho Android físico. \\
+        \hline
+        RNF 03 & Privacidade e controle de acesso & Os dados enviados à nuvem devem ser acessíveis apenas pelo dono da conta, e o aplicativo não deve exigir dados pessoais além dos necessários. & Políticas de segurança em nível de linha no banco remoto e teste com outra conta no mesmo aparelho. \\
+        \hline
+        RNF 04 & Integridade dos registros & O resultado de uma inspeção concluída não deve mudar quando o \textit{checklist} ou o cadastro mudarem depois. & Testes automatizados das consultas. \\
+        \hline
+        RNF 05 & Atualização sem perda de dados & Uma nova versão do aplicativo deve atualizar o banco local sem apagar os registros existentes. & Testes automatizados das migrações. \\
+        \hline
+        RNF 06 & Facilidade de uso & Os itens devem estar em linguagem simples, e a rotina mais frequente deve estar a um toque da tela inicial. & Revisão das telas pelo autor. Sem teste com usuários. \\
+        \hline
+        RNF 07 & Manutenibilidade & O conteúdo da norma deve ficar em arquivos de dados, separado do código, e as regras de negócio devem ficar fora das telas. & Inclusão do plano de ação pronto sem alterar a lógica, e redesenho da navegação sem alterar as regras. \\
+        \hline
+    \end{tabular}
 
-A proposta também previa adaptar o \textit{checklist} ao porte do estabelecimento. Na implementação, o filtro passou a ser feito pelo tipo de estabelecimento, pois, na RDC nº 216/2004, o que muda a exigência é a estrutura do local (fixo ou móvel, com ou sem área de preparo), que o tipo representa, e não o seu tamanho.
+    \vspace{0.2cm}
+    Fonte: Do autor (2026).
+\end{quadro}
+
+As interações do usuário com o aplicativo estão representadas no diagrama de casos de uso da \autoref{fig:casos-de-uso}. O ator principal é o responsável pelo estabelecimento, que cadastra o estabelecimento, executa as inspeções, consulta o \textit{score}, gerencia o plano de ação e exporta o relatório. Os dois atores secundários são sistemas externos ao aplicativo. O sistema de notificações do aparelho entrega os alertas de periodicidade, e o Supabase recebe o \textit{backup} quando o usuário tem conta. A geração do \textit{checklist} filtrado está incluída na execução da inspeção, pois toda inspeção parte dele. A marcação ``Não se Aplica'', a correção na hora e a geração da ação corretiva estendem a execução, pois só acontecem em alguns itens.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Diagrama de casos de uso do aplicativo}
+    % Exportar a página "Casos de uso" de docs/diagramas/safefood-diagramas.drawio
+    % como dados/figuras/casos-de-uso.png.
+    \IfFileExists{dados/figuras/casos-de-uso.png}%
+      {\includegraphics[width=\textwidth]{dados/figuras/casos-de-uso.png}}%
+      {\fbox{\parbox[c][6cm][c]{0.6\textwidth}{\centering\small Inserir figura:\\ \texttt{dados/figuras/casos-de-uso.png}}}}
+    \fonte{Do autor (2026).}
+    \label{fig:casos-de-uso}
+\end{figure}
+
+A conta do RF 01 é opcional. Um aplicativo que exige conta não abre sem internet no primeiro acesso, o que contraria o funcionamento \textit{off-line} necessário a feirantes e ambulantes (RNF 01). Além disso, os dados pertencem ao estabelecimento, e não a uma conta. Assim, o aplicativo funciona por inteiro sem conta, e a conta serve apenas para o \textit{backup}.
+
+A periodicidade do RF 05 foi organizada em três trilhas, a diária, a periódica (auditoria estrutural, com os 55 itens de verificação periódica e intervalo configurável pelo estabelecimento) e a semestral (180 dias). As únicas frequências de verificação fixadas pela norma são as da trilha semestral, que são a higienização do reservatório de água, em intervalo máximo de seis meses (item 4.4.4), e o laudo semestral de potabilidade quando se usa fonte alternativa de água (item 4.4.1) \cite{RDC216_2004}. As demais frequências são decisão do aplicativo. A trilha periódica parte de 30 dias, valor sugerido para todos os perfis e ajustável no cadastro. Os dias da semana em que o estabelecimento não abre também são cadastrados, e o vencimento que cai num desses dias é transferido para o próximo dia de funcionamento.
+Os alertas são notificações locais, que funcionam sem internet. Eles são emitidos no dia do vencimento da rotina diária e com 7 e 30 dias de antecedência, respectivamente, para a auditoria periódica e para a trilha semestral. Esses alertas têm dois limites. Eles são reagendados sempre que o aplicativo é aberto, então dependem de o usuário abri-lo periodicamente. E, no Android 12 ou superior, podem tocar alguns minutos depois do horário, porque o aplicativo não solicita a permissão de alarme exato.
+
+O \textit{checklist} é adaptado pelo tipo de estabelecimento, e não pelo porte, pois, na RDC nº 216/2004, o que muda a exigência é a estrutura do local (fixo ou móvel, com ou sem área de preparo), que o tipo representa, e não o seu tamanho.
 
 A Resolução RDC nº 216/2004 abrange uma ampla variedade de serviços de alimentação. A normativa aplica-se desde grandes cozinhas industriais até pequenos empreendimentos. Lanchonetes, padarias, ambulantes e feirantes integram esse escopo regulatório. O texto legal não fornece uma lista de verificação padronizada e pronta para o uso. Por isso, as exigências da norma foram estruturadas em 89 itens de verificação, cada um associado ao item correspondente da RDC, e o aplicativo adapta esses itens à realidade operacional de cada estabelecimento. Cada item é exibido como um resumo de uma a três frases, e uma descrição completa da exigência, em linguagem simples, fica acessível a um toque, com o número do item da norma para consulta ao texto oficial. Tanto os resumos quanto as descrições são redação do autor, e não o texto literal da RDC. As descrições foram conferidas contra o texto oficial para não exigir mais do que a norma exige.
 
@@ -320,22 +466,90 @@ Durante a inspeção, a interface oferece quatro opções de resposta padronizad
 
 A resposta ``Não se Aplica'' é a segunda forma de personalização do \textit{checklist}, depois do filtro por tipo. Ela retira o item do cálculo do \textit{score} e, uma vez selecionada, faz com que o item não seja mais exibido nas futuras inspeções do estabelecimento, o que impede impactos negativos e injustos na pontuação final de conformidade. A ocultação é reversível pela lista de itens ocultos. A resposta ``Não Observado'' também fica fora do cálculo, e a tela de resultado mostra a cobertura da inspeção, isto é, quantos itens foram de fato avaliados.
 
-O \textit{score} de cada inspeção é calculado pela \autoref{eq:score}, apresentada a seguir.
+\subsection{\textit{Score} de conformidade}
+\label{sec:score}
+O \textit{score} (RF 04) resume numa porcentagem o quanto a inspeção atendeu à norma. A RDC nº 216/2004 não define forma de pontuação, por isso o cálculo foi definido neste trabalho, a partir do percentual de adequação usado nas listas de verificação de boas práticas, como a da RDC nº 275/2002, que divide os itens atendidos pelos itens aplicáveis \cite{rdc275_2002}. A diferença é que, no aplicativo, cada item tem um peso. A explicação a seguir é dividida em três partes, os critérios, o cálculo e a interpretação do resultado.
+
+\textbf{Critérios.} O \autoref{qua:criterios-score} mostra como cada resposta entra no cálculo. Só entram os itens de fato avaliados, isto é, respondidos como Adequado ou Inadequado. ``Não se Aplica'' e ``Não Observado'' ficam de fora, pois não dizem se o estabelecimento cumpre ou não a exigência. Um item atendido apenas em parte é marcado como Inadequado, porque a exigência da norma não foi cumprida por inteiro. Por isso o aplicativo não tem a resposta ``parcialmente adequado'', e a lista de verificação da RDC nº 275/2002 segue o mesmo princípio, com as opções sim, não e não se aplica.
+
+\begin{quadro}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Como cada resposta entra no cálculo do \textit{score}.}\label{qua:criterios-score}
+    \begin{tabular}{|p{3cm}|c|c|p{\dimexpr\textwidth-9cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+        \hline
+        \textbf{Resposta} & \textbf{Numerador} & \textbf{Denominador} & \textbf{Motivo} \
+        \hline
+        Adequado & Sim & Sim & A exigência foi cumprida. \
+        \hline
+        Inadequado & Não & Sim & A exigência foi avaliada e não foi cumprida, inteira ou em parte. \
+        \hline
+        Não se Aplica & Não & Não & A exigência não vale para o estabelecimento. O item é ocultado das próximas inspeções (RF 09). \
+        \hline
+        Não Observado & Não & Não & Não foi possível verificar o item naquele momento. \
+        \hline
+    \end{tabular}
+
+    \vspace{0.2cm}
+    Fonte: Do autor (2026).
+\end{quadro}
+
+O segundo critério é o peso. Os 16 itens críticos, cuja falha representa risco direto ao alimento, como a temperatura de conservação e a higiene das mãos, valem 3. Os demais valem 1. A RDC nº 216/2004 não gradua seus requisitos, então a escolha dos itens críticos e o valor dos pesos são decisão do aplicativo.
+
+\textbf{Cálculo.} O \textit{score} $S$ de cada inspeção é calculado pela \autoref{eq:score}.
 \begin{equation}
     S = 100 \times \frac{\sum_{i \in A} p_i}{\sum_{i \in V} p_i}
     \label{eq:score}
 \end{equation}
-em que $V$ é o conjunto dos itens avaliados, isto é, respondidos como Adequado ou Inadequado. O conjunto $A \subseteq V$ reúne os itens adequados, e $p_i$ é o peso do item $i$, igual a 3 para os 16 itens críticos e a 1 para os demais. As respostas ``Não se Aplica'' e ``Não Observado'' ficam fora do numerador e do denominador. Quando $V$ é vazio, o \textit{score} não é calculado, em vez de ser exibido como 0\%. ``Nada foi avaliado'' e ``tudo está inadequado'' são situações diferentes.
+em que $V$ é o conjunto dos itens avaliados, $A \subseteq V$ é o conjunto dos itens adequados e $p_i$ é o peso do item $i$. Em palavras, o \textit{score} é a soma dos pesos dos itens adequados dividida pela soma dos pesos de todos os itens avaliados. Quando nenhum item foi avaliado, o \textit{score} não é calculado e a tela mostra um traço, em vez de 0\%, pois ``nada foi avaliado'' e ``tudo está inadequado'' são situações diferentes.
 
-A equação foi definida neste trabalho, pois a RDC nº 216/2004 não estabelece forma de pontuação. Ela parte do percentual de adequação usado nas listas de verificação de boas práticas, como a da RDC nº 275/2002, que divide os itens atendidos pelos itens aplicáveis \cite{rdc275_2002}, e acrescenta um peso para cada item.
+O \autoref{qua:exemplo-score} aplica a equação à rotina diária mostrada no \autoref{chap:resultados}, em que foram avaliados 27 itens.
 
-O aplicativo não oferece a resposta ``parcialmente adequado''. Um item atendido apenas em parte é marcado como Inadequado, porque a exigência da norma não foi cumprida por inteiro. A lista de verificação da RDC nº 275/2002 segue o mesmo princípio, com as opções sim, não e não se aplica.
+\begin{quadro}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Exemplo de cálculo do \textit{score} de uma rotina diária.}\label{qua:exemplo-score}
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Itens} & \textbf{Quantidade} & \textbf{Peso} & \textbf{Pontos obtidos} & \textbf{Pontos possíveis} \
+        \hline
+        Críticos adequados & 6 & 3 & 18 & 18 \
+        \hline
+        Críticos inadequados & 5 & 3 & 0 & 15 \
+        \hline
+        Comuns adequados & 13 & 1 & 13 & 13 \
+        \hline
+        Comuns inadequados & 3 & 1 & 0 & 3 \
+        \hline
+        \textbf{Total} & \textbf{27} & & \textbf{31} & \textbf{49} \
+        \hline
+    \end{tabular}
 
-Na rotina diária mostrada no \autoref{chap:resultados}, por exemplo, foram avaliados 27 itens, sendo 6 críticos e 13 comuns adequados, e 5 críticos e 3 comuns inadequados. O \textit{score} foi $100 \times (6 \times 3 + 13)/(11 \times 3 + 16) = 100 \times 31/49 \approx 63\%$. A contagem simples, sem pesos, resultaria em $19/27 \approx 70\%$. A diferença vem do peso dos itens críticos, que o \textit{score} usa para indicar o que corrigir primeiro.
+    \vspace{0.2cm}
+    Fonte: Do autor (2026).
+\end{quadro}
 
-Na leitura do resultado, o \textit{score} vai de 0\% a 100\%. Quanto maior o valor, mais itens foram atendidos, e os itens críticos contam mais. A tela de resultado mostra o número com uma cor que indica três faixas, de 90\% para cima, de 70\% a 89\% e abaixo de 70\%. Esses cortes também são decisão do aplicativo. A mesma tela destaca os itens críticos inadequados e a cobertura da inspeção, para que um valor alto obtido com poucos itens avaliados não seja lido como um bom resultado.
+O \textit{score} foi $100 \times 31/49 \approx 63\%$. Se todos os itens valessem o mesmo, o resultado seria $19/27 \approx 70\%$. A diferença vem dos cinco itens críticos inadequados, que pesam mais e baixam a nota. É esse o efeito buscado, pois o \textit{score} serve para indicar o que corrigir primeiro.
 
-A classificação de um item como crítico e os valores dos pesos são decisão do aplicativo, já que a RDC nº 216/2004 não gradua seus requisitos. O \textit{score} é sempre recalculado a partir das respostas gravadas, e não do \textit{checklist} atual. Assim, uma inspeção antiga não muda de nota quando um item é ocultado depois.
+\textbf{Interpretação.} O \textit{score} vai de 0\% a 100\%, e quanto maior, mais a inspeção atendeu à norma. A tela de resultado pinta o número conforme três faixas, de 90\% para cima (bom), de 70\% a 89\% (atenção) e abaixo de 70\% (ruim). Esses cortes também são decisão do aplicativo. O número não deve ser lido sozinho. A mesma tela mostra os itens críticos inadequados, que devem ser corrigidos antes dos demais, e a cobertura da inspeção, que é a quantidade de itens avaliados. Assim, um \textit{score} alto obtido com poucos itens avaliados não é lido como um bom resultado.
+
+O \textit{score} é sempre recalculado a partir das respostas gravadas, e não do \textit{checklist} atual. Assim, uma inspeção antiga não muda de nota quando um item é ocultado depois. O \textit{score} de inspeções de trilhas diferentes também não é combinado num único número, pelo motivo explicado no \autoref{chap:resultados}.
+
+\subsection{Plano de ação e relatório}
+A conclusão de uma inspeção reúne várias das funcionalidades descritas neste capítulo. A \autoref{fig:sequencia} mostra, num diagrama de sequência da UML, o que acontece a partir desse momento. A inspeção é marcada como concluída, cada item inadequado ganha uma ação corretiva, os alertas são reagendados e, se houver conta e internet, o que mudou é enviado ao \textit{backup}. O \textit{score} não é gravado nesse momento, pois a tela de resultado o calcula a partir das respostas.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Diagrama de sequência da conclusão de uma inspeção}
+    % Exportar a página "Sequência — concluir inspeção" de
+    % docs/diagramas/safefood-diagramas.drawio como dados/figuras/sequencia-concluir.png.
+    \IfFileExists{dados/figuras/sequencia-concluir.png}%
+      {\includegraphics[width=\textwidth]{dados/figuras/sequencia-concluir.png}}%
+      {\fbox{\parbox[c][6cm][c]{0.6\textwidth}{\centering\small Inserir figura:\\ \texttt{dados/figuras/sequencia-concluir.png}}}}
+    \fonte{Do autor (2026).}
+    \label{fig:sequencia}
+\end{figure}
+
 
 O plano de ação (RF 07) é gerado no momento em que a inspeção é concluída. Cada item marcado como Inadequado recebe uma ação, com uma descrição e um prazo sugerido (no mesmo dia para os itens críticos e em sete dias para os demais), que o usuário pode editar. O mesmo item inadequado em várias inspeções gera uma única ação em aberto, pois é um só problema a corrigir. Na maior parte dos itens, a descrição gerada indica o item da RDC a ser atendido, e não a forma de corrigi-lo, pois o modo de correção depende de cada caso e nem sempre está escrito na norma. Para mostrar como o plano pode ir além dessa indicação, foi elaborado um único exemplo completo de plano de ação pronto, para o item de controle de vetores e pragas (item 4.3.1 da norma). O plano tem oito passos de correção, cada um citando o artigo da RDC que o fundamenta. Para feirantes e ambulantes, o plano se reduz aos três passos aplicáveis a esses perfis. A elaboração de planos prontos para todos os 89 itens não foi realizada, pois exigiria redigir e conferir na norma os passos de correção de cada item, trabalho inviável no prazo de entrega do projeto. A estrutura do aplicativo, porém, já comporta novos planos, eles são cadastrados como dados, sem alteração no código, e essa ampliação ficou como trabalho futuro. Na rotina diária, o item inadequado pode ser marcado como ``Corrigi na hora'', o que distingue a correção imediata (uma touca esquecida, uma bancada suja) da ação corretiva planejada. Esse item não gera ação, mas continua contando como inadequado no \textit{score}. A ação é concluída pelo usuário, e o aplicativo sugere a conclusão quando o item volta a ser avaliado como adequado numa inspeção posterior.
 
@@ -343,13 +557,13 @@ O relatório (RF 08) é gerado no próprio aparelho, sem internet, e compartilha
 
 Por fim, os itens da norma foram mantidos como dados, separados do código, e carregados no banco de dados local. Essa organização permite incorporar, em versões futuras, exigências sanitárias complementares estabelecidas por órgãos de vigilância estaduais e municipais sem alterar a lógica do aplicativo.
 
-\subsection{Funcionalidades além da proposta}
-Durante o desenvolvimento, foram implementadas funcionalidades não previstas no \autoref{qua:tabela-funcionalidades}, por decisão do autor ou a pedido do orientador. Elas estão resumidas no \autoref{qua:funcionalidades-extras}.
+\subsection{Funcionalidades complementares}
+Além dos requisitos do \autoref{qua:tabela-funcionalidades}, o aplicativo tem funcionalidades que os complementam, resumidas no \autoref{qua:funcionalidades-extras}.
 
-\begin{quadro}[H]
+\begin{quadro}[htbp]
     \ABNTEXfontereduzida
     \centering
-    \caption{Funcionalidades implementadas além da proposta.}\label{qua:funcionalidades-extras}
+    \caption{Funcionalidades complementares.}\label{qua:funcionalidades-extras}
     \begin{tabular}{|p{4.2cm}|p{\dimexpr\textwidth-4.2cm-4\tabcolsep-3\arrayrulewidth\relax}|}
         \hline
         \textbf{Funcionalidade} & \textbf{Descrição} \\
@@ -382,4 +596,6 @@ Durante o desenvolvimento, foram implementadas funcionalidades não previstas no
     Fonte: Do autor (2026).
 \end{quadro}
 
-A faixa da RDC nº 275/2002 é um critério adaptado, essa norma se destina a estabelecimentos produtores e industrializadores de alimentos, e a RDC nº 216/2004 não define pontuação nem classificação. Por isso, a classificação é exibida apenas na auditoria periódica e a tela informa que se trata de um critério adaptado. Ela vale para os itens dessa auditoria, que são os itens estruturais e documentais da norma (55 nos perfis fixos). Os itens das trilhas diária e semestral não entram nesse cálculo, de modo que a faixa não classifica o estabelecimento como um todo. O uso dessas faixas fora da indústria tem precedente na literatura. \citeonline{Ferreira2011} as aplicaram a unidades de alimentação e nutrição, e \citeonline{Oliveira2020}, a serviços de alimentação avaliados por uma lista de verificação baseada na própria RDC nº 216/2004.
+A faixa da RDC nº 275/2002 é um critério adaptado, essa norma se destina a estabelecimentos produtores e industrializadores de alimentos, e a RDC nº 216/2004 não define pontuação nem classificação. Por isso, a classificação é exibida apenas na auditoria periódica e a tela informa que se trata de um critério adaptado. Ela vale para os itens dessa auditoria, que são os itens estruturais e documentais da norma (55 nos perfis fixos). Os itens das trilhas diária e semestral não entram nesse cálculo, de modo que a faixa não classifica o estabelecimento como um todo. O uso dessas faixas fora da indústria tem precedente na literatura. \citeonline{Ferreira2011} as aplicaram a unidades de alimentação e nutrição, \citeonline{Oliveira2020}, a serviços de alimentação avaliados por uma lista de verificação baseada na própria RDC nº 216/2004, e \citeonline{Elias2025}, a restaurantes, com uma lista ajustada às duas resoluções.
+
+A trava de horário das etapas da rotina diária usa o relógio do aparelho, e o horário pode ser alterado no cadastro a qualquer momento. Ela orienta o usuário a responder cada etapa na hora certa, mas não impede quem quiser contorná-la, e não substitui a fiscalização. O cadastro também não comporta horários diferentes em cada dia da semana nem fechamento depois da meia-noite.
