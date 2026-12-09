@@ -1,0 +1,88 @@
+%% TCC — SafeFood (João Lucas Maggi), no modelo LaTeX do DACOM/UTFPR-CP.
+%% Modelo original: Modelo_TCC___UTFPR_CP_v2_6 (ver readme.md).
+%%
+%% ATENÇÃO: o modelo só compila no TeX Live 2021. No Overleaf, em
+%% Menu > Settings > TeX Live version, escolha "2021 (Legacy)".
+%%
+%% Os dados da capa, folha de rosto, folha de aprovação, palavras-chave
+%% e licença Creative Commons ficam em variaveis.tex.
+
+\PassOptionsToPackage{
+	pdfa
+}{hyperref}
+
+\documentclass[%% Opções
+  12pt,
+  a4paper,
+  oneside,
+  openright,
+  sumario = abnt-6027-2012,
+  chapter = TITLE,
+  pretextualoneside,
+  fontetimes,
+  semrecuonosumario,
+  usemakeindex,
+  pardeassinaturas,
+  english,
+  french,
+  spanish,
+  brazil,
+]{utfpr}
+
+\usepackage[a-3b,mathxmp]{pdfx}[2018/12/22]
+\input{configuracoes}
+\input{./variaveis}
+
+\makeindex
+\makeglossaries
+\include{./PreTexto/entradas-siglas}
+\include{./PosTexto/entradas-glossario}
+\makenomenclature
+
+\begin{document}
+
+\pretextual
+
+%% Capa e folha de rosto (com a licença CC BY-NC-ND)
+\coverpageone
+\coverpagetwo
+
+\clearpage
+\setcounter{page}{2}
+
+%% Folha de aprovação
+\approvalpage
+
+%% Agradecimentos (opcional)
+\include{./PreTexto/agradecimentos}
+
+%% Resumo e abstract
+\include{./PreTexto/resumo}
+\include{./PreTexto/abstract}
+
+%% Listas próprias por natureza (a UTFPR sugere lista separada a partir de 3 elementos)
+\incluirlistadefiguras
+\incluirlistadequadros
+
+%% Lista de abreviaturas e siglas (PreTexto/lista-acronimos.tex)
+\incluirlistadeacronimos{file}
+
+%% Sem lista de símbolos
+\incluirlistadesimbolos{none}
+
+\incluirsumario
+
+\textual
+
+\include{./capitulos/cap-introducao}
+\include{./capitulos/cap-fundamentacao-desenvolvimento}
+\include{./capitulos/cap-resultados}
+\include{./capitulos/cap-conclusoes}
+
+\postextual
+
+\arquivosdereferencias{%% Arquivos bibtex sem a extensão .bib
+  main%
+}
+
+\end{document}

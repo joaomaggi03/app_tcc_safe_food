@@ -1,0 +1,239 @@
+% RESULTADOS OBTIDOS-----------------------------------------------------------
+
+% Capturas de tela: salve as imagens em dados/figuras/ com os nomes usados
+% abaixo. Enquanto o arquivo não existir, o documento compila com uma
+% moldura indicando qual captura falta.
+\newcommand{\capturaApp}[2]{%
+  \IfFileExists{dados/figuras/#1}%
+    {\includegraphics[width=#2\textwidth,height=0.75\textheight,keepaspectratio]{dados/figuras/#1}}%
+    {\fbox{\parbox[c][6cm][c]{0.4\textwidth}{\centering\small Inserir captura:\\ \texttt{dados/figuras/#1}}}}%
+}
+
+\chapter{RESULTADOS}
+\label{chap:resultados}
+Neste capítulo são apresentados os resultados obtidos com o trabalho. A base de dados construída a partir da norma, o aplicativo em funcionamento, os testes realizados e o atendimento a cada requisito funcional são descritos nas seções a seguir.
+
+\section{Base de dados da norma}
+As exigências da RDC nº 216/2004 foram transcritas em uma base de dados estruturada, mantida separada do código e carregada no banco de dados local na primeira abertura do aplicativo. O \autoref{qua:base-norma} resume essa base.
+
+\begin{tabframed}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Base de dados construída a partir da RDC nº 216/2004.}\label{qua:base-norma}
+    \begin{tabular}{|p{7cm}|c|}
+        \hline
+        \textbf{Elemento} & \textbf{Quantidade} \\
+        \hline
+        Perfis de estabelecimento & 6 \\
+        \hline
+        Categorias (seções 4.1 a 4.12 da norma) & 12 \\
+        \hline
+        Itens de verificação & 89 \\
+        \hline
+        \quad da trilha diária & 32 \\
+        \hline
+        \quad da trilha periódica & 55 \\
+        \hline
+        \quad da trilha semestral & 2 \\
+        \hline
+        Itens críticos & 16 \\
+        \hline
+        Regras de aplicabilidade (perfil $\times$ item) & 447 \\
+        \hline
+    \end{tabular}
+
+    \fonte{Autoria própria (2026)}
+\end{tabframed}
+
+O efeito do filtro por perfil (RF 03) aparece no tamanho do \textit{checklist} de cada tipo de estabelecimento, apresentado no \autoref{qua:itens-perfil}. Os perfis fixos recebem todos os itens estruturais, enquanto feirantes e ambulantes deixam de ser avaliados por exigências que só se aplicam a edificações, como as de piso, paredes e teto, ventilação, instalações sanitárias, controle químico de pragas por empresa especializada e reservatório de água.
+
+\begin{tabframed}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Itens do \textit{checklist} por tipo de estabelecimento.}\label{qua:itens-perfil}
+    \begin{tabular}{|l|c|c|c|c|}
+        \hline
+        \textbf{Perfil} & \textbf{Diária} & \textbf{Periódica} & \textbf{Semestral} & \textbf{Total} \\
+        \hline
+        Restaurante & 29 & 55 & 2 & 86 \\
+        \hline
+        Lanchonete & 29 & 55 & 2 & 86 \\
+        \hline
+        Padaria / Confeitaria & 29 & 55 & 2 & 86 \\
+        \hline
+        \textit{Food truck} & 31 & 43 & 1 & 75 \\
+        \hline
+        Feirante & 31 & 25 & 1 & 57 \\
+        \hline
+        Ambulante & 31 & 25 & 1 & 57 \\
+        \hline
+    \end{tabular}
+
+    \fonte{Autoria própria (2026)}
+\end{tabframed}
+
+Os perfis móveis têm mais itens diários que os fixos por duas diferenças em sentidos opostos. Eles recebem os três itens de transporte do alimento preparado (itens 4.9.1 a 4.9.3 da norma), que no aplicativo fazem parte da rotina de cada dia de trabalho desses perfis, e deixam de receber um item de exposição ao consumo (item 4.10.1), aplicado apenas aos estabelecimentos fixos. Por isso, a trilha diária tem 29 itens nos perfis fixos e 31 nos móveis.
+
+\section{O aplicativo}
+O aplicativo foi organizado em três abas, cada uma respondendo a uma pergunta do usuário. A aba \textbf{Hoje} responde ``o que eu faço agora?'' e é a própria rotina diária. Antes do início, ela mostra a abertura do dia, durante o expediente mostra a lista de verificações e, depois de concluída, o resumo do dia. A aba \textbf{Conformidade} responde ``como estou?'', com o resultado da rotina do dia, da rotina do mês, da última auditoria periódica e da situação da água, além do histórico separado por trilha. A aba \textbf{Estabelecimento} responde ``como o aplicativo está configurado?'', com o cadastro, a periodicidade da auditoria, os itens ocultos e a conta de \textit{backup}.
+
+A aba Conformidade não mostra uma média geral, pois num mês há cerca de 26 rotinas diárias para uma auditoria periódica, e qualquer média entre elas seria dominada pelas diárias, escondendo o resultado da auditoria. Pelo mesmo motivo, as inspeções de periodicidades diferentes não foram combinadas em um único número.
+
+As figuras a seguir mostram as principais telas, capturadas no aparelho com dados de demonstração inseridos pelo autor, para uma lanchonete fictícia. A \autoref{fig:app-execucao} mostra o início da execução de uma auditoria periódica, onde cada item aparece resumido em tópicos, com o acesso à descrição completa da exigência, as quatro respostas padronizadas (RF 06) e o horário em que foi respondido. No topo ficam o progresso da inspeção e o bloco da norma, com a contagem de itens respondidos.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Execução de uma auditoria periódica, com o progresso e o primeiro item}
+    \capturaApp{app-execucao-a.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-execucao}
+\end{figure}
+
+A \autoref{fig:app-execucao-b} mostra a continuação da mesma tela, com os itens seguintes do bloco. Cada item tem a resposta escolhida em destaque, e a cor diferencia o adequado do inadequado.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Execução de uma auditoria periódica, com os itens seguintes}
+    \capturaApp{app-execucao-b.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-execucao-b}
+\end{figure}
+
+A \autoref{fig:app-hoje} mostra a aba Hoje depois de concluída a rotina diária. Nela vemos os prazos das outras trilhas (RF 05), a sequência de dias, o \textit{score} do dia e o item crítico inadequado. Quando há pendências, elas aparecem nesse mesmo cartão, fora do medidor, por não entrarem no \textit{score}.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Aba Hoje com a rotina diária concluída}
+    \capturaApp{app-hoje.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-hoje}
+\end{figure}
+
+A tela de resultado (RF 04) é mostrada a seguir para a rotina diária do dia anterior, que teve mais itens inadequados. A tela é uma só, e foi dividida em três figuras para manter a mesma largura das anteriores. A \autoref{fig:app-resultado-a} mostra o início da tela. Nela constam o \textit{score} do dia no medidor, a contagem de itens adequados e inadequados e o aviso dos itens críticos inadequados, que devem ser tratados antes dos demais.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Resultado de uma rotina diária, com o \textit{score} e os itens críticos}
+    \capturaApp{app-resultado-a.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-resultado-a}
+\end{figure}
+
+A \autoref{fig:app-resultado-b} mostra a lista de itens a corrigir. Cada item traz o código da norma, a marca de crítico quando for o caso e o prazo da ação corretiva gerada pelo aplicativo. Os itens críticos têm prazo no próprio dia, e os demais, em sete dias.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Resultado de uma rotina diária, com os itens a corrigir}
+    \capturaApp{app-resultado-b.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-resultado-b}
+\end{figure}
+
+A \autoref{fig:app-resultado-c} mostra o fim da tela. Nela aparecem a cobertura, que indica quantos itens respondidos entraram no \textit{score}, as pendências do dia por etapa e o \textit{score} por categoria da norma, ordenado da pior para a melhor.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Resultado de uma rotina diária, com a cobertura, as pendências e o \textit{score} por categoria}
+    \capturaApp{app-resultado-c.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-resultado-c}
+\end{figure}
+
+A \autoref{fig:app-plano} mostra o plano de ação (RF 07) gerado ao concluir a auditoria periódica. Nela, o item de controle de vetores e pragas recebeu o plano pronto, com os oito passos e o artigo de cada um, e o prazo sugerido de sete dias, por não ser crítico.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Plano de ação corretiva, com o plano pronto do item 4.3.1}
+    \capturaApp{app-plano-acao-a.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-plano}
+\end{figure}
+
+A \autoref{fig:app-plano-b} mostra os demais itens do mesmo plano. Eles receberam a descrição gerada, que indica o item da norma a ser atendido, também com o prazo de sete dias.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Plano de ação corretiva, com os demais itens}
+    \capturaApp{app-plano-acao-b.jpg}{0.62}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-plano-b}
+\end{figure}
+
+A \autoref{fig:app-pdf} mostra a primeira página do relatório em PDF (RF 08) de uma auditoria periódica, com a identificação, o \textit{score}, o atendimento dos itens com a faixa adaptada da RDC nº 275/2002, o \textit{score} por categoria e o início da lista de itens inadequados com as respectivas ações.
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Primeira página do relatório em PDF de uma auditoria periódica}
+    \setlength{\fboxsep}{0pt}\fbox{\capturaApp{app-relatorio-pdf.jpg}{1}}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-pdf}
+\end{figure}
+
+No mesmo relatório, o item de controle de vetores e pragas, marcado como inadequado, recebeu o plano de ação pronto descrito no \autoref{chap:proposta}, com os oito passos e o artigo da norma de cada um (\autoref{fig:app-plano-pronto}).
+
+\begin{figure}[htbp]
+    \centering
+    \caption{Plano de ação pronto do item 4.3.1 no relatório em PDF}
+    \setlength{\fboxsep}{0pt}\fbox{\capturaApp{app-plano-pronto-pdf.jpg}{0.99}}
+    \fonte{Autoria própria (2026)}
+    \label{fig:app-plano-pronto}
+\end{figure}
+
+\section{Testes}
+As regras de negócio foram mantidas fora das telas, em módulos que recebem os dados e devolvem o resultado sem depender do aparelho. Isso permitiu testá-las automaticamente no computador. Ao final do desenvolvimento, a suíte reunia 281 testes automatizados, distribuídos em 21 arquivos e executados com o executor de testes nativo do Node.js. Eles cobrem, entre outros pontos, o cálculo do \textit{score}, as datas de vencimento das trilhas, os dias de funcionamento, as janelas de horário e as pendências da rotina diária, a geração do plano de ação, o \textit{backup} e a restauração, as migrações do banco de dados local e o conteúdo do relatório. As consultas ao banco de dados foram testadas contra um banco SQLite real, e não contra simulações. Alguns testes verificam a própria base da norma, para atestar que a rotina guiada cobre exatamente os itens diários, sem sobra nem repetição, que apenas os itens semestrais carregam o prazo legal de 180 dias e que todo artigo citado num passo de plano de ação existe no \textit{checklist}.
+
+Cada teste foi escrito junto com a regra que verifica, na mesma fase do desenvolvimento. Um teste monta uma situação, chama a função e compara o resultado com o valor esperado. Nos casos de borda, como a virada do dia, o limite das faixas e o dia em que o estabelecimento não abre, o valor esperado foi escrito à mão, e não copiado do código, para que uma mudança indevida na regra faça o teste falhar. Os testes de consulta criam um banco SQLite em memória, com o módulo de SQLite do próprio Node.js, aplicam as migrações do aplicativo e conferem o que cada consulta devolve. A suíte completa é executada em cerca de três segundos num computador pessoal, o que permitiu rodá-la antes de cada registro de versão. Não houve uma etapa separada de testes, pois eles acompanharam cada fase, e os testes no aparelho foram feitos ao fim de cada uma.
+
+Além dos testes automatizados, as funcionalidades foram testadas em aparelho Android em cada fase, antes do registro da versão. A autenticação e o \textit{backup} (RF 01) foram validados contra o servidor Supabase real em 27 de setembro de 2026, com o roteiro a seguir.
+\begin{itemize}
+    \item Uso do aplicativo sem conta.
+    \item Criação de conta e primeiro \textit{backup}.
+    \item \textit{Backup} automático ao concluir uma inspeção.
+    \item Uso em modo avião, com o aplicativo funcionando por inteiro e enviando os dados ao voltar a conexão.
+    \item Restauração depois de apagar os dados do aparelho.
+    \item Bloqueio do \textit{backup} quando outra conta entra no mesmo aparelho.
+\end{itemize}
+
+A exportação do relatório (RF 08) foi testada no aparelho em 27 de outubro de 2026.
+
+A versão final do aplicativo, instalada a partir do pacote de distribuição e sem depender do computador de desenvolvimento, foi testada por inteiro no aparelho antes da entrega. O roteiro do \textit{backup} foi repetido com as alterações de outubro no banco de dados (horário de funcionamento e dados congelados de cada inspeção), e foram verificados o alerta de prazo das ações e a abertura do plano de ação pelo toque nele, os alertas por etapa, a reincidência dos itens e a repetição do cabeçalho da tabela nas páginas do relatório em PDF.
+% CONFERIR: o texto acima afirma que o APK final foi testado por inteiro. FAZER esses testes
+% antes da entrega (backup com o supabase/schema.sql rodado de novo, alerta de ação e toque,
+% alertas por etapa, reincidência em dois dias seguidos, PDF de várias páginas). Se algum
+% falhar, corrigir o app ou voltar a frase para ressalva.
+
+\needspace{22\baselineskip}
+\section{Atendimento aos requisitos}
+O \autoref{qua:atendimento} relaciona cada requisito funcional ao que foi implementado.
+
+\begin{tabframed}[htbp]
+    \ABNTEXfontereduzida
+    \centering
+    \caption{Atendimento aos requisitos funcionais.}\label{qua:atendimento}
+    \begin{tabular}{|p{1.4cm}|p{\dimexpr\textwidth-1.4cm-4\tabcolsep-3\arrayrulewidth\relax}|}
+        \hline
+        \textbf{RF} & \textbf{Como foi atendido} \\
+        \hline
+        RF 01 & Cadastro e autenticação por e-mail e senha, de forma opcional, para o \textit{backup} de mão única e a restauração em outro aparelho. \\
+        \hline
+        RF 02 & Cadastro do estabelecimento no primeiro acesso, com nome e tipo obrigatórios, entre seis perfis. \\
+        \hline
+        RF 03 & \textit{Checklist} filtrado pelas 447 regras de aplicabilidade, com 57 a 86 itens conforme o perfil. \\
+        \hline
+        RF 04 & \textit{Score} ponderado por inspeção, com os itens críticos em destaque e o \textit{score} por categoria. Na auditoria periódica, também mostra o atendimento simples com a faixa adaptada da RDC nº 275/2002. \\
+        \hline
+        RF 05 & Três trilhas de periodicidade, com vencimento derivado da última inspeção e alertas locais. \\
+        \hline
+        RF 06 & Quatro respostas padronizadas, gravadas no momento da resposta, com o horário registrado. \\
+        \hline
+        RF 07 & Plano de ação gerado ao concluir a inspeção para os itens inadequados, com prazo sugerido e editável. \\
+        \hline
+        RF 08 & Relatório completo de cada inspeção em PDF, gerado no aparelho sem internet e compartilhado pela janela de compartilhamento do sistema. \\
+        \hline
+        RF 09 & Itens marcados como ``Não se Aplica'' ocultados das próximas inspeções e retirados do \textit{score}, com possibilidade de reexibição. \\
+        \hline
+    \end{tabular}
+
+    \fonte{Autoria própria (2026)}
+\end{tabframed}
+

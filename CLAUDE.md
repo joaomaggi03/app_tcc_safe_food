@@ -25,12 +25,16 @@ O diferencial do app é um **checklist dinâmico** que:
   PDF da proposta que está na mesma pasta. É a régua do agente `fiscal`.
 - **`data/rdc216.ts`** — a RDC 216 inteira estruturada em `PERFIS`, `CATEGORIAS`
   e `ITENS`, com tipos e funções auxiliares. É a fonte de dados do checklist.
-- **`docs/tcc-latex/`** — o TEXTO FINAL do TCC, em LaTeX. É aqui que o texto
-  é editado (principal: `utfpr-tcc.tex`; capítulos em
-  `estrutura/textuais/`). Os nomes dos arquivos não batem com o capítulo:
-  `revisao-de-literatura.tex` tem a Fundamentação E o Desenvolvimento,
-  `resultados-obtidos.tex` os Resultados, `metodologia.tex` o Cronograma e
-  `resultados.tex` a Conclusão. O `docs/TCC_Joao_Lucas_Maggi_revisado.pdf`
+- **`docs/tcc-latex-utfpr/`** — o TEXTO FINAL do TCC, em LaTeX, no modelo
+  oficial do DACOM/UTFPR-CP (v2.6), com licença CC BY-NC-ND (desde
+  09/12/2026). É aqui que o texto é editado: `main.tex`, dados da capa,
+  banca, palavras-chave e licença em `variaveis.tex`, capítulos em
+  `capitulos/` (`cap-fundamentacao-desenvolvimento.tex` tem a Fundamentação
+  E o Desenvolvimento). Quadros usam o ambiente `tabframed` do modelo, e a
+  fonte das figuras é `\fonte{Autoria própria (2026)}` (o `\fonte` já põe o
+  ponto). Só compila no TeX Live 2021 (no Overleaf, "2021 (Legacy)").
+  A pasta antiga `docs/tcc-latex/` (modelo anterior) fica só como
+  histórico: não editar lá. O `docs/TCC_Joao_Lucas_Maggi_revisado.pdf`
   é só saída compilada e pode estar atrás do LaTeX (em 27/10/2026 estava:
   faltava o trecho do plano de ação pronto). Números citados no texto
   (itens, testes, datas de teste) devem ser conferidos no código.
